@@ -162,6 +162,25 @@ main{min-height:70vh;overflow-x:clip}
 .say span{animation:wordIn .55s var(--ease) both}
 @keyframes wordIn{0%{transform:translateY(.4em) rotate(4deg);opacity:0}100%{transform:none;opacity:1}}
 
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+@media(max-width:860px){.today{grid-template-columns:1fr;gap:10px}}
+.dcard{position:relative;overflow:hidden;border-radius:var(--r-md);padding:18px 20px;background:var(--acc);color:var(--on);display:grid;gap:10px;align-content:start}
+.dcard h3{font-size:24px}.dcard p{margin:0;opacity:.92}
+.dcard .btn{background:var(--on);color:var(--acc);justify-self:start}
+.dcard .streak{display:flex;gap:6px;align-items:center;font-weight:700}
+.dcard .flame{display:inline-block;animation:flame 1.2s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes flame{0%{transform:scale(1) rotate(-4deg)}100%{transform:scale(1.15) rotate(4deg)}}
+.dcard .week{display:flex;gap:6px}.dcard .week i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--on) 16%,transparent)}
+.dcard .week i.on{background:var(--on);color:var(--acc)}
+.dcard .done{font-weight:700}
+.qsearch{background:var(--soft);border-radius:var(--r-md);padding:16px 18px;display:grid;gap:8px;align-content:start}
+.qsearch label{display:grid;gap:2px}.qsearch label b{font:800 20px var(--display)}
+.qsearch input{width:100%}
+.qres{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qres li button{width:100%;text-align:left;border:0;background:var(--paper);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;min-height:48px;animation:cardIn .3s var(--ease) both}
+.qres li button:hover{background:var(--tint)}
+.qres .k{grid-row:span 2;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--accT)}
+.qres .s{font-size:14px;color:var(--mute)}
 .homegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:860px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .lvcard{position:relative;overflow:hidden;text-align:left;border:0;border-radius:var(--r-md);padding:18px 18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--c-soft);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s}
@@ -248,6 +267,14 @@ main{min-height:70vh;overflow-x:clip}
   </svg>
  </div>
 
+ <div class="today">
+  <div class="dcard" id="dailyCard"></div>
+  <div class="qsearch">
+   <label for="qSearch"><b>Cari cepat</b><span class="note">Kata kerja, rumus, atau judul materi</span></label>
+   <input id="qSearch" type="search" placeholder="mis. went, passive, greeting" autocomplete="off">
+   <ul class="qres" id="qRes" aria-live="polite"></ul>
+  </div>
+ </div>
  <h2 class="sr">Pilih jenjang</h2>
  <div class="homegrid" id="pick" role="group" aria-label="Pilih jenjang"></div>
  <div class="stats" id="stats"></div>
@@ -280,10 +307,50 @@ main{min-height:70vh;overflow-x:clip}
 .tcard h3{font-size:20px;line-height:1.15}.tcard p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
 .tcard .done{color:var(--ok)}
 .tcard .go{display:none}
+.subtabs{max-width:520px;margin-bottom:22px;background:var(--soft)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:16px}
+@media(max-width:400px){.ggrid{grid-template-columns:1fr}}
+.gcard{background:var(--soft);border-radius:var(--r-md);padding:18px;display:grid;gap:10px;align-content:start}
+.gcard .gh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.gcard h3{font-size:21px}.gcard .lv{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--accT);white-space:nowrap}
+.frm{display:grid;gap:6px}.frm div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:8px 10px;font-family:var(--display);font-weight:600;font-size:15px}
+.frm b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;font-size:17px}
+.frm .p b{background:var(--ok)}.frm .n b{background:var(--bad)}.frm .t b{background:var(--acc);color:var(--on)}
+.gcard p{margin:0;font-size:15px;color:var(--mute)}
+.gcard .exg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--tint);border-radius:12px;padding:8px 10px}
+.gcard .exg button,.krow button.say,.kc .say{width:42px;height:42px;border-radius:12px;border:0;background:var(--paper);color:var(--accT);font-size:17px}
+.gcard .exg b{display:block}.gcard .exg span{font-size:14px;color:var(--mute)}
+.gcard .row .btn{min-height:42px;padding:8px 14px}
+.kbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-bottom:14px}
+@media(max-width:760px){.kbar{grid-template-columns:1fr}.kbar .pills{flex-wrap:nowrap;overflow-x:auto}}
+.kbar input{width:100%}.kmode{flex:none;background:var(--soft)}
+.klist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;background:var(--soft);border-radius:16px;padding:12px 14px;animation:cardIn .35s var(--ease) both}
+.krow .f{font:800 19px var(--display);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.krow .f i{font-style:normal;color:var(--mute);font-weight:500}
+.krow .f u{text-decoration:none;color:var(--accT)}
+.krow .a{font-weight:700}.krow .c{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.krow .say{grid-row:span 2}
+.krow .t{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--paper);color:var(--mute)}
+.kcardwrap{display:grid;justify-items:center;gap:14px;padding:10px 0}
+.kc{width:min(420px,100%);aspect-ratio:4/3;perspective:1200px;cursor:pointer;border:0;background:transparent;padding:0;touch-action:pan-y}
+.kc .in{position:relative;width:100%;height:100%;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.kc.flip .in{transform:rotateY(180deg)}
+.kc .fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:grid;place-content:center;gap:8px;text-align:center;padding:20px}
+.kc .fr{background:var(--acc);color:var(--on)}.kc .bk{background:var(--soft);transform:rotateY(180deg)}
+.kc .fr b{font:800 clamp(34px,8vw,52px) var(--display)}.kc .fr span{font-size:18px;opacity:.9}
+.kc .bk b{font:800 clamp(22px,5vw,30px) var(--display)}.kc .bk span{color:var(--mute)}
+.kc small{font-size:13px;opacity:.8}
+.kcnav{display:flex;gap:10px;align-items:center}.kcnav span{min-width:80px;text-align:center;font-weight:700}
+.kcnav button{width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);font-size:20px;font-weight:700}
+.kc.swl{animation:slL .35s var(--ease)}.kc.swr{animation:slR .35s var(--ease)}
+.empty{padding:20px;border-radius:16px;background:var(--soft);color:var(--mute)}
 .anim-in{animation:cardIn .45s var(--ease) both}
 @keyframes cardIn{0%{opacity:0;transform:translateY(12px) scale(.98)}100%{opacity:1;transform:none}}
 </style>
 <section class="page" id="p-materi" data-p="materi" aria-labelledby="mTitle"><div class="wrap">
+ <div class="seg subtabs" id="mTabs" role="tablist" aria-label="Bagian materi"><button type="button" role="tab" data-t="materi" aria-pressed="true">📖 Materi</button><button type="button" role="tab" data-t="rumus" aria-pressed="false">📐 Rumus</button><button type="button" role="tab" data-t="kamus" aria-pressed="false">🔤 Kamus</button></div>
+ <div id="tMateri">
  <div class="phead"><h2 id="mTitle">Materi</h2><span class="chip" id="mChip"></span><p class="lead" id="mLead"></p></div>
  <div class="prog">
   <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="progRing" cx="30" cy="30" r="25" stroke-dasharray="157.1" stroke-dashoffset="157.1"/></svg>
@@ -291,6 +358,18 @@ main{min-height:70vh;overflow-x:clip}
  </div>
  <div class="pills" id="mCats" role="group" aria-label="Jenis materi"></div>
  <div class="topics" id="topics"></div>
+ </div>
+ <div id="tRumus" hidden>
+  <div class="phead"><h2>Rumus grammar</h2><span class="chip" id="gChip"></span><p class="lead">Rumus kalimat positif, negatif, dan tanya untuk setiap tense dan topik grammar, lengkap dengan fungsi, kata keterangan waktu, dan contoh bersuara.</p></div>
+  <div class="pills" id="gFil" role="group" aria-label="Jenjang rumus"></div>
+  <div class="ggrid" id="gGrid"></div>
+ </div>
+ <div id="tKamus" hidden>
+  <div class="phead"><h2>Kamus kata kerja</h2><span class="chip" id="kCount"></span><p class="lead">Bentuk V1, V2, dan V3 lengkap dengan arti, contoh kalimat, dan pelafalan. Ketik dalam bahasa Inggris atau Indonesia.</p></div>
+  <div class="kbar"><input id="kSearch" type="search" placeholder="Cari: go, went, pergi…" autocomplete="off" aria-label="Cari kata kerja"><div class="pills" id="kFil" role="group" aria-label="Jenis kata kerja"></div><div class="seg kmode" id="kMode" role="group" aria-label="Tampilan"><button type="button" data-m="list" aria-pressed="true">Daftar</button><button type="button" data-m="card" aria-pressed="false">Kartu hafalan</button></div></div>
+  <div id="kList" class="klist"></div>
+  <div id="kCard" class="kcardwrap" hidden></div>
+ </div>
 </div></section>
 
 <style>
@@ -335,13 +414,15 @@ dialog#reader::backdrop{background:rgba(10,12,40,.55);backdrop-filter:blur(3px)}
 .who{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--soft);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px}
 .who label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:700}.who input{width:min(240px,100%)}
 .who .note{flex-basis:100%}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.skills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.skills button[data-sk=harian]{background:var(--tint2)}.skills button[data-sk=harian][aria-pressed=true]{background:var(--acc)}
 .skills button{position:relative;border:0;background:var(--soft);color:var(--ink);border-radius:var(--r-md);padding:14px 14px 12px;min-height:84px;text-align:left;transition:background-color .25s,color .25s,transform .15s}
 .skills button:active{transform:scale(.97)}
 .skills button::before{content:attr(data-ic);display:block;font-size:22px;margin-bottom:4px}
 .skills button b{display:block;font:800 19px var(--display)}.skills button span{font-size:13px;color:var(--mute)}
 .skills button[aria-pressed=true]{background:var(--acc);color:var(--on)}.skills button[aria-pressed=true] span{color:inherit;opacity:.85}
-@media(max-width:700px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills button[data-sk=harian]{grid-column:1/-1;order:-1}}
+@media(min-width:701px) and (max-width:1000px){.skills{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .qbox{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:22px;display:grid;gap:18px}
 @media(max-width:560px){.qbox{padding:16px;border-radius:22px}}
 .qbox>h3{font-size:26px}.hint{color:var(--mute);font-size:16px;margin:0}
@@ -533,7 +614,8 @@ const LV = {
  sma:{nama:"SMA/SMK",sub:"Kelas X–XII · Fase E–F",cefr:"CEFR B1–B2",lead:"Teks report, explanation, exposition, discussion, news item, dan surat lamaran, serta passive voice, conditional, reported speech, dan modals."},
  lanjut:{nama:"Lanjut",sub:"Tingkat Lanjut & persiapan kuliah",cefr:"CEFR B2+",lead:"Bahasa Inggris akademik: esai argumentatif, gaya formal, hedging, kohesi, parafrase, presentasi, membaca kritis, struktur lanjutan, dan persiapan TOEFL ITP serta IELTS."}
 };
-const SK = {reading:["Reading","10 soal · 2 teks"],listening:["Listening","10 soal · 2 audio"],writing:["Writing","10 soal + tugas menulis"],speaking:["Speaking","10 kalimat + bicara bebas"]};
+const SK = {reading:["Reading","10 soal · 2 teks"],listening:["Listening","10 soal · 2 audio"],writing:["Writing","10 soal + tugas menulis"],speaking:["Speaking","10 kalimat + bicara bebas"],harian:["Harian","10 soal baru tiap hari"]};
+const SK4 = ["reading","listening","writing","speaking"];
 const GRADE = [[90,"A","Excellent","Luar biasa! Kamu sudah menguasai materi ini.","#0f8a4a",5],[80,"B","Very Good","Hebat! Tinggal sedikit lagi menuju sempurna.","#2448d8",4],[70,"C","Good","Bagus. Ulangi bagian yang salah supaya makin kuat.","#7a4fd8",3],[60,"D","Fair","Cukup. Baca lagi materinya, lalu coba lagi.","#d97706",2],[0,"E","Keep Trying","Jangan menyerah! Pelajari materinya dulu, lalu ulangi kuisnya.","#c62d1f",1]];
 const LVIC = {sd:"🎒", smp:"✏️", sma:"📚", lanjut:"🎓"};
 const SAY = {sd:["Hello!","Good morning!","Thank you!","I like cats.","Let’s play!"], smp:["How are you?","Nice to meet you.","I’m from Rembang.","See you later!"], sma:["In my opinion…","I’d love to join.","Could you help me?","Let’s discuss it."], lanjut:["To summarise…","Evidence suggests…","On the other hand…","I’d argue that…"]};
@@ -597,7 +679,7 @@ function sim(target, heard){ const a = norm(target).split(" "), h = norm(heard).
 
 /* ---------- kuis ---------- */
 let spk = [];
-const SKIC = {reading:"📖", listening:"🎧", writing:"✍️", speaking:"🎤"};
+const SKIC = {reading:"📖", listening:"🎧", writing:"✍️", speaking:"🎤", harian:"📅"};
 function drawSkills(){
  $("kChip").textContent = LV[lv].nama + " · " + LV[lv].cefr;
  $("skills").innerHTML = Object.entries(SK).map(([k,[a,b]]) => `<button type="button" data-sk="${k}" data-ic="${SKIC[k]}" aria-pressed="${k===sk}"><b>${a}</b><span>${b}</span></button>`).join("");
@@ -608,9 +690,12 @@ const typed = (s, id) => `<fieldset class="q" id="q${id}"><legend>${id+1}. <span
 const submitRow = `<div class="row"><button class="btn" type="button" id="cek">Selesai & hitung skor</button><button class="btn alt" type="button" id="ulang">Ulangi dari awal</button></div><div id="hasilSkor"></div>`;
 
 function drawQuiz(){
- const Q = KUIS[lv][sk], box = $("qbox"); t0 = null; spk = [];
+ const Q = getQ(), box = $("qbox"); t0 = null; spk = [];
  let h = `<h3>${SK[sk][0]} · ${esc(LV[lv].nama)}</h3>`, n = 0;
- if (sk === "reading" || sk === "listening") {
+ if (sk === "harian") {
+  const st = streak();
+  h += `<p class="hint">Soal untuk ${fmtDay(today())}. Besok berganti dengan 10 soal baru. ${st ? `🔥 ${st} hari berturut-turut.` : "Kerjakan setiap hari untuk menjaga api semangatmu 🔥."}</p><div class="part">` + Q.map((s,i) => mcq(s,i)).join("") + `</div>`;
+ } else if (sk === "reading" || sk === "listening") {
   h += `<p class="hint">${sk==="reading" ? "Baca setiap teks, lalu jawab 5 pertanyaan di bawahnya." : "Putar audionya (boleh beberapa kali), lalu jawab 5 pertanyaan. Transkrip muncul setelah kamu menekan Selesai."}</p>`;
   Q.forEach((p,pi) => {
    h += `<div class="part"><h4>Bagian ${pi+1}: ${esc(p.judul)}</h4>`;
@@ -676,9 +761,12 @@ function confetti(){
 const startT = () => { if (t0 == null) t0 = Date.now(); };
 
 function score(){
- const Q = KUIS[lv][sk]; let benar = 0, total = 0;
+ const Q = getQ(); let benar = 0, total = 0;
  const mark = (i, ok, ans, e) => { const b = $("q"+i), f = $("fb"+i); b.className = "q " + (ok ? "ok" : "no"); f.className = "fb " + (ok ? "ok" : "no"); f.textContent = (ok ? "Benar. " : "Belum tepat. Jawaban: " + String(ans).replace(/[.!?]$/,"") + ". ") + (e || ""); };
- if (sk === "reading" || sk === "listening") {
+ if (sk === "harian") {
+  Q.forEach((s,i) => { const pk = document.querySelector(`input[name=r${i}]:checked`); const ok = pk && +pk.value === s.a; if (ok) benar++; total++; mark(i, ok, s.o[s.a], s.e); });
+  markDay();
+ } else if (sk === "reading" || sk === "listening") {
   let n = 0; Q.forEach(p => p.soal.forEach(s => { const pk = document.querySelector(`input[name=r${n}]:checked`); const ok = pk && +pk.value === s.a; if (ok) benar++; total++; mark(n, ok, s.o[s.a], s.e); n++; }));
   document.querySelectorAll(".trans").forEach(t => t.hidden = false);
  } else if (sk === "writing") {
@@ -690,7 +778,7 @@ function score(){
  const s = Math.round(benar / total * 100), g = grade(s), dur = t0 ? Math.round((Date.now() - t0) / 1000) : null;
  const nm = $("nm").value.trim(), kl = $("kl").value.trim();
  let saved = "";
- if (nm) { board.push({nm, kl, lv, sk, s, t: dur, d: Date.now()}); store.set("el-board", board); saved = `<span id="kirimStatus">Mengirim skor ke ranking bersama…</span>`; drawBoard(); kirimSkor({nm, kl, lv, sk, s, t: dur}); }
+ if (nm) { board.push({nm, kl, lv, sk, s, t: dur, d: Date.now(), day: today()}); store.set("el-board", board); saved = `<span id="kirimStatus">Mengirim skor ke ranking bersama…</span>`; drawBoard(); kirimSkor({nm, kl, lv, sk, s, t: dur}); }
  else saved = "Isi nama panggilan di atas supaya skormu masuk papan ranking.";
  const stars = "★".repeat(g[5]) + "☆".repeat(5 - g[5]);
  $("hasilSkor").innerHTML = `<div class="result"><div class="big">${s}<small>Predikat ${g[1]}</small></div><div><div class="stars" aria-label="${g[5]} dari 5 bintang">${stars}</div><h4>${g[2]}</h4><p>${g[3]} ${sk==="speaking" ? "" : `Benar ${Math.round(benar)} dari ${total} soal.`} Waktu: ${fmtT(dur)}. ${saved}</p><div class="row"><button class="btn" type="button" id="kirim">Salin skor untuk guru</button><a class="btn alt" href="#ranking" style="text-decoration:none;display:inline-flex;align-items:center">Lihat ranking</a><span class="note" id="kirimInfo" style="color:#fff"></span></div></div></div>`;
@@ -712,7 +800,7 @@ const words = t => (t.trim().match(/[A-Za-z'’-]+/g) || []).length;
 /* ---------- ranking ---------- */
 function best(lvF, skF){
  const m = new Map();
- board.filter(r => (lvF==="all" || r.lv===lvF) && (skF==="all" || r.sk===skF)).forEach(r => {
+ board.filter(r => (lvF==="all" || r.lv===lvF) && (skF==="all" || r.sk===skF) && (r.sk !== "harian" || r.day === today())).forEach(r => {
   const k = (r.nm + "|" + r.kl).toLowerCase() + (skF==="all" ? "|" + r.lv + r.sk : "");
   const o = m.get(k); if (!o || r.s > o.s || (r.s === o.s && (r.t ?? 1e9) < (o.t ?? 1e9))) m.set(k, r);
  });
@@ -736,12 +824,12 @@ function drawBoard(){
  const fl = $("fLv").value || lv, fs = $("fSk").value || "reading", me = $("nm").value.trim().toLowerCase();
  $("lbReset").hidden = lbMode === "online"; $("lbRefresh").hidden = lbMode !== "online";
  if (lbMode === "online") {
-  const key = fl + ":" + fs, put = j => { shown = j.rows || []; $("lbBody").innerHTML = shown.length ? shown.map((r,i) => rowHTML(r, i, me)).join("") : `<tr><td colspan="6" class="note">Belum ada skor di ranking bersama untuk kuis ini. Jadilah yang pertama!</td></tr>`; $("lbMeta").textContent = `20 besar dari ${j.players || 0} siswa · diperbarui ${new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"})}`; };
+  const key = fl + ":" + fs + (fs === "harian" ? ":" + today() : ""), put = j => { shown = j.rows || []; $("lbBody").innerHTML = shown.length ? shown.map((r,i) => rowHTML(r, i, me)).join("") : `<tr><td colspan="6" class="note">Belum ada skor di ranking bersama untuk kuis ini. Jadilah yang pertama!</td></tr>`; $("lbMeta").textContent = `${fs === "harian" ? "Ranking Harian " + fmtDay(today()) + " · " : ""}20 besar dari ${j.players || 0} siswa · diperbarui ${new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"})}`; };
   if (onCache[key]) put(onCache[key]);
   else {
    $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Memuat ranking bersama…</td></tr>`; $("lbMeta").textContent = "";
    const id = ++onReq;
-   fetch(SCORE_API + "?lv=" + encodeURIComponent(fl) + "&sk=" + encodeURIComponent(fs) + "&_=" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { if (!j.ok) throw 0; onCache[key] = j; if (id === onReq && lbMode === "online") put(j); })
+   fetch(SCORE_API + "?lv=" + encodeURIComponent(fl) + "&sk=" + encodeURIComponent(fs) + (fs === "harian" ? "&day=" + today() : "") + "&_=" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { if (!j.ok) throw 0; onCache[key] = j; if (id === onReq && lbMode === "online") put(j); })
     .catch(() => { if (id === onReq && lbMode === "online") { shown = []; $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Ranking bersama belum bisa dimuat. Periksa internet, atau pilih “Perangkat ini”.</td></tr>`; } });
   }
  }
@@ -750,11 +838,11 @@ function drawBoard(){
  if (lbMode === "local") $("lbBody").innerHTML = rows.length ? rows.map((r,i) => { const g = grade(r.s); return `<tr class="${r.nm.toLowerCase()===me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }).join("") : `<tr><td colspan="6" class="note">Belum ada skor. Kerjakan kuis dan isi nama supaya muncul di sini.</td></tr>`;
  const mine = board.filter(r => r.nm.toLowerCase() === me && me), rep = {};
  mine.forEach(r => { const k = r.lv + ":" + r.sk; rep[k] = Math.max(rep[k] ?? 0, r.s); });
- const skL = Object.keys(SK).map(k => rep[lv + ":" + k]);
+ const skL = SK4.map(k => rep[lv + ":" + k]);
  const done = skL.filter(v => v != null), avg = done.length ? Math.round(done.reduce((a,b) => a+b, 0) / done.length) : null;
  const b = avg == null ? null : BADGE.find(x => avg >= x[0]);
  $("myRep").innerHTML = !me ? `<p class="note">Isi nama di bagian kuis untuk melihat rapormu.</p>` :
-  `<div class="badge"><i>${b ? b[1] : "🎯"}</i><div><b>${b ? "Lencana " + b[2] : "Belum ada lencana"}</b><br><span class="note">${LV[lv].nama} · rata-rata ${avg ?? "–"} dari ${done.length}/4 keterampilan</span></div></div><div class="myrep">${Object.keys(SK).map((k,i) => `<div><b>${skL[i] ?? "–"}</b><span>${SK[k][0]} (terbaik)</span></div>`).join("")}</div>`;
+  `<div class="badge"><i>${b ? b[1] : "🎯"}</i><div><b>${b ? "Lencana " + b[2] : "Belum ada lencana"}</b><br><span class="note">${LV[lv].nama} · rata-rata ${avg ?? "–"} dari ${done.length}/4 keterampilan</span></div></div><div class="myrep">${SK4.map((k,i) => `<div><b>${skL[i] ?? "–"}</b><span>${SK[k][0]} (terbaik)</span></div>`).join("")}</div>`;
 }
 function drawRub(){
  $("rubTab").innerHTML = GRADE.map((g,i) => `<tr><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${i ? `${g[0]}–${GRADE[i-1][0]-1}` : "90–100"}</td><td><b>${g[2]}</b></td><td>${"★".repeat(g[5])}</td></tr>`).join("") + `<tr><td colspan="4" class="note">Lencana rapor dari rata-rata 4 keterampilan: 💎 Platinum 90+, 🥇 Gold 80+, 🥈 Silver 70+, 🥉 Bronze di bawah 70.</td></tr>`;
@@ -777,7 +865,7 @@ function drawMedia(){
 
 /* ---------- events ---------- */
 function theme(){ document.documentElement.dataset.lv = lv; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = {sd:"#ff7a2f", smp:"#0b7c6f", sma:"#3d4fe0", lanjut:"#7a2e8e"}[lv]; sayI = 0; sayNext(); placeInd(); }
-function setLv(k){ lv = k; mdLv = k; kat = "Semua"; store.set("el-lv", k); theme(); drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawMedia(); }
+function setLv(k){ lv = k; mdLv = k; kat = "Semua"; gLv = "ini"; store.set("el-lv", k); theme(); drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawMedia(); drawRumus(); drawKamus(); drawDaily(); }
 $("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setLv(b.dataset.lv); setTimeout(() => go("materi"), 180); });
 $("lvSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.lv === lv) return; setLv(b.dataset.lv); });
 
@@ -802,6 +890,9 @@ function placeInd(){
 }
 function go(p){ if (location.hash !== "#" + p) location.hash = p; else show(p); }
 function show(p, first){
+ const AL = {kamus:["materi","kamus"], rumus:["materi","rumus"], harian:["kuis","harian"]};
+ if (AL[p]) { const [pg, sub] = AL[p]; if (pg === "materi") setMTab(sub); else if (sk !== sub) { sk = sub; drawSkills(); } p = pg; }
+ else if (p === "materi" && first) setMTab("materi");
  if (!PAGES.includes(p)) p = "beranda";
  if (p === page) return;
  const from = PAGES.indexOf(page), to = PAGES.indexOf(p), el = $("p-" + p), old = page && $("p-" + page);
@@ -817,14 +908,122 @@ addEventListener("hashchange", () => show(location.hash.slice(1)));
 addEventListener("resize", placeInd);
 document.fonts?.ready.then(placeInd);
 
+/* ---------- bank materi (Google Sheet) ---------- */
+const RANK = {sd:0, smp:1, sma:2, lanjut:3};
+let BANK = store.get("el-bank", null) || {kamus:[], grammar:[], harian:[]};
+const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+const fmtDay = d => new Date(d + "T12:00:00+07:00").toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long"});
+const lvOf = x => { x = String(x || "").toLowerCase().trim(); return x.startsWith("sd") ? "sd" : x.startsWith("smp") ? "smp" : x.startsWith("sma") || x.startsWith("smk") ? "sma" : x.startsWith("lan") ? "lanjut" : "sd"; };
+function setBank(b){
+ if (!b || !Array.isArray(b.kamus)) return false;
+ const clean = a => (a || []).filter(r => Array.isArray(r) && r.some(c => String(c).trim())).map(r => r.map(c => String(c ?? "").trim()));
+ BANK = {kamus: clean(b.kamus).filter(r => r[0]), grammar: clean(b.grammar).filter(r => r[0]), harian: clean(b.harian).filter(r => r[1])};
+ DAILY = null; return true;
+}
+function loadBank(){
+ const redraw = () => { drawRumus(); drawKamus(); drawDaily(); if (sk === "harian" && t0 == null && !$("hasilSkor")?.innerHTML) drawQuiz(); };
+ if (BANK.kamus.length) redraw();
+ fetch("data/bank.json").then(r => r.json()).then(b => { if (!BANK.kamus.length && setBank(b)) redraw(); }).catch(() => {});
+ fetch(SCORE_API + "?action=bank&_=" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { if (j.ok && j.kamus && j.kamus.length && setBank(j)) { store.set("el-bank", BANK); redraw(); } }).catch(() => {});
+}
+/* acak dengan benih tanggal: semua siswa mendapat soal yang sama hari itu */
+function rng(seed){ let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+const shuf = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let DAILY = null, DAILYKEY = "";
+function dailySet(){
+ const key = today() + ":" + lv; if (DAILY && DAILYKEY === key) return DAILY;
+ const r = rng("harian:" + key), out = [];
+ const bank = BANK.harian.filter(x => lvOf(x[0]) === lv).map(x => { const o = [x[2], x[3], x[4], x[5]].filter(Boolean), a = Math.max(0, "ABCD".indexOf(String(x[6]).toUpperCase().trim()[0])); return {q: x[1], o, a: Math.min(a, o.length - 1), e: x[7]}; });
+ const verbs = BANK.kamus.filter(x => RANK[lvOf(x[6])] <= RANK[lv]);
+ const nGen = Math.min(verbs.length >= 4 ? (lv === "sd" ? 5 : 4) : 0, 10), pick = shuf(bank, r).slice(0, 10 - nGen);
+ const vs = shuf(verbs, r), other = (field, not) => shuf(verbs.map(v => v[field]).filter(x => x && x !== not), r);
+ const mk = (q, right, wrong, e) => { const opts = shuf([right, ...[...new Set(wrong)].filter(w => w && w !== right).slice(0, 3)], r); return {q, o: opts, a: opts.indexOf(right), e}; };
+ const types = lv === "sd" ? ["arti", "inggris"] : lv === "smp" ? ["v2", "arti", "inggris"] : lv === "sma" ? ["v2", "v3", "kalimat"] : ["v3", "kalimat", "arti"];
+ for (let i = 0; i < nGen && i < vs.length; i++) {
+  const v = vs[i], t = types[i % types.length], reg = v[0] + (v[0].endsWith("e") ? "d" : "ed");
+  if (t === "arti") out.push(mk(`Apa arti kata kerja “${v[0]}”?`, v[3], other(3, v[3]), `${v[0]} – ${v[1]} – ${v[2]} artinya ${v[3]}.`));
+  else if (t === "inggris") out.push(mk(`Bahasa Inggris dari “${v[3]}” adalah …`, v[0], other(0, v[0]), `${v[3]} = ${v[0]}.`));
+  else if (t === "v2") out.push(mk(`Bentuk lampau (V2) dari “${v[0]}” adalah …`, v[1], [reg, v[2], ...other(1, v[1])], `${v[0]} – ${v[1]} – ${v[2]} (${v[5] || "irregular"}).`));
+  else if (t === "v3") out.push(mk(`Bentuk V3 (past participle) dari “${v[0]}” adalah …`, v[2], [v[1] !== v[2] ? v[1] : reg + "s", reg, ...other(2, v[2])], `${v[0]} – ${v[1]} – ${v[2]}.`));
+  else out.push(mk(`They have already ___ (${v[0]}) it.`, v[2], [v[0], v[1] !== v[2] ? v[1] : v[0] + "ing", v[0] + "ing", ...other(2, v[2])], `Present perfect memakai have/has + V3: ${v[2]}.`));
+ }
+ DAILY = shuf([...pick, ...out], r).slice(0, 10); DAILYKEY = key; return DAILY;
+}
+const getQ = () => sk === "harian" ? dailySet() : KUIS[lv][sk];
+function days(){ return store.get("el-days", []); }
+function markDay(){ const d = days(), t = today(); if (!d.includes(t)) { d.push(t); store.set("el-days", d.slice(-400)); } drawDaily(); }
+function streak(){
+ const s = new Set(days()); let n = 0, d = new Date(today() + "T12:00:00Z");
+ if (!s.has(today())) d.setUTCDate(d.getUTCDate() - 1);
+ while (s.has(d.toISOString().slice(0, 10))) { n++; d.setUTCDate(d.getUTCDate() - 1); }
+ return n;
+}
+function drawDaily(){
+ const st = streak(), done = days().includes(today()), s = new Set(days()), wk = [];
+ for (let i = 6; i >= 0; i--) { const d = new Date(today() + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - i); const k = d.toISOString().slice(0, 10); wk.push(`<i class="${s.has(k) ? "on" : ""}" title="${fmtDay(k)}">${["M","S","S","R","K","J","S"][d.getUTCDay()]}</i>`); }
+ $("dailyCard").innerHTML = `<h3>📅 Latihan Harian</h3><p>${done ? "Hebat, latihan hari ini sudah selesai. Soal baru muncul besok." : `10 soal baru untuk ${LV[lv].nama} hari ini, ${fmtDay(today())}.`}</p><div class="streak"><span class="flame" aria-hidden="true">🔥</span>${st ? `${st} hari berturut-turut` : "Mulai rangkaian harimu hari ini"}</div><div class="week" aria-label="Latihan 7 hari terakhir">${wk.join("")}</div><a class="btn" href="#harian">${done ? "Ulangi soal hari ini" : "Kerjakan sekarang"}</a>`;
+}
+/* ---------- rumus grammar ---------- */
+let gLv = "ini";
+function drawRumus(){
+ $("gChip").textContent = LV[lv].nama;
+ $("gFil").innerHTML = [["ini", "Jenjang " + LV[lv].nama], ["semua", "Semua jenjang"]].map(([k,n]) => `<button type="button" data-g="${k}" aria-pressed="${k===gLv}">${esc(n)}</button>`).join("");
+ const rows = BANK.grammar.filter(g => gLv === "semua" || RANK[lvOf(g[1])] <= RANK[lv]).sort((a,b) => gLv === "semua" ? RANK[lvOf(a[1])] - RANK[lvOf(b[1])] : (lvOf(b[1]) === lv) - (lvOf(a[1]) === lv) || RANK[lvOf(a[1])] - RANK[lvOf(b[1])]);
+ $("gGrid").innerHTML = rows.length ? rows.map((g,i) => `<article class="gcard anim-in" id="g-${i}" data-topic="${esc(g[0])}" style="animation-delay:${Math.min(i,8)*40}ms"><div class="gh"><h3>${esc(g[0])}</h3><span class="lv">${esc(LV[lvOf(g[1])].nama)}</span></div><div class="frm">${g[2] ? `<div class="p"><b>+</b>${esc(g[2])}</div>` : ""}${g[3] && g[3] !== "-" ? `<div class="n"><b>−</b>${esc(g[3])}</div>` : ""}${g[4] && g[4] !== "-" ? `<div class="t"><b>?</b>${esc(g[4])}</div>` : ""}</div>${g[5] ? `<p><b>Fungsi:</b> ${esc(g[5])}</p>` : ""}${g[6] && g[6] !== "-" ? `<p><b>Kata kunci:</b> ${esc(g[6])}</p>` : ""}${g[7] ? `<div class="exg"><button type="button" data-say="${esc(g[7])}" aria-label="Dengarkan contoh">🔊</button><div><b>${esc(g[7])}</b><span>${esc(g[8] || "")}</span></div></div>` : ""}<div class="row"><a class="btn alt" href="#harian">Latihan harian</a></div></article>`).join("") : `<p class="empty">Rumus sedang dimuat…</p>`;
+}
+function setMTab(t){
+ ["materi","rumus","kamus"].forEach(k => $("t" + k[0].toUpperCase() + k.slice(1)).hidden = k !== t);
+ $("mTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+ const el = $("t" + t[0].toUpperCase() + t.slice(1)); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate([{opacity:0, transform:"translateY(10px)"},{opacity:1, transform:"none"}], {duration:300, easing:"ease-out"});
+}
+$("mTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMTab(b.dataset.t); });
+$("gFil").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { gLv = b.dataset.g; drawRumus(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b && (b.closest("#gGrid") || b.closest("#kList") || b.closest("#kCard"))) speak(b.dataset.say, .85); });
+/* ---------- kamus ---------- */
+let kJn = "Semua", kMode = "list", kI = 0, kFlip = false;
+const normK = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function kRows(){
+ const q = normK($("kSearch").value.trim());
+ return BANK.kamus.filter(v => (kJn === "Semua" || String(v[5]).toLowerCase() === kJn.toLowerCase()) && RANK[lvOf(v[6])] <= RANK[lv] && (!q || normK(v.slice(0, 4).join(" ")).includes(q)));
+}
+function drawKamus(){
+ $("kFil").innerHTML = ["Semua","Irregular","Regular"].map(k => `<button type="button" data-k="${k}" aria-pressed="${k===kJn}">${k}</button>`).join("");
+ const rows = kRows(); $("kCount").textContent = `${rows.length} kata · ${LV[lv].nama}`;
+ $("kList").hidden = kMode !== "list"; $("kCard").hidden = kMode !== "card";
+ if (kMode === "list") $("kList").innerHTML = rows.length ? rows.slice(0, 200).map((v,i) => `<div class="krow" style="animation-delay:${Math.min(i,10)*25}ms"><div class="f"><span>${esc(v[0])}</span><i>→</i><u>${esc(v[1])}</u><i>→</i><u>${esc(v[2])}</u> <span class="t">${esc(v[5])}</span></div><button class="say" type="button" data-say="${esc(v[0] + ", " + v[1] + ", " + v[2] + ". " + v[4])}" aria-label="Dengarkan ${esc(v[0])}">🔊</button><div class="a">${esc(v[3])}</div><div class="c">${esc(v[4])}</div></div>`).join("") : `<p class="empty">Kata tidak ditemukan. Coba kata lain, atau ganti jenjang di atas.</p>`;
+ else drawKCard(0);
+}
+function drawKCard(dir){
+ const rows = kRows(); if (!rows.length) { $("kCard").innerHTML = `<p class="empty">Kata tidak ditemukan.</p>`; return; }
+ kI = (kI + rows.length) % rows.length; const v = rows[kI];
+ $("kCard").innerHTML = `<button type="button" class="kc${kFlip ? " flip" : ""}${dir ? (dir > 0 ? " swl" : " swr") : ""}" id="kcBtn" aria-label="Kartu ${esc(v[0])}, tekan untuk membalik"><div class="in"><div class="fa fr"><b>${esc(v[0])}</b><span>${esc(v[3])}</span><small>Tekan untuk melihat V2 dan V3</small></div><div class="fa bk"><b>${esc(v[0])} → ${esc(v[1])} → ${esc(v[2])}</b><span>${esc(v[4])}</span><small>${esc(v[5])}</small></div></div></button><div class="kcnav"><button type="button" id="kcPrev" aria-label="Kata sebelumnya">←</button><span>${kI + 1} / ${rows.length}</span><button type="button" id="kcNext" aria-label="Kata berikutnya">→</button><button type="button" class="say" data-say="${esc(v[0] + ", " + v[1] + ", " + v[2])}" aria-label="Dengarkan">🔊</button></div>`;
+}
+$("kSearch").addEventListener("input", () => { kI = 0; drawKamus(); });
+$("kFil").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { kJn = b.dataset.k; kI = 0; drawKamus(); } });
+$("kMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kMode = b.dataset.m; $("kMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); kFlip = false; drawKamus(); });
+$("kCard").addEventListener("click", e => { if (e.target.closest("#kcBtn")) { kFlip = !kFlip; e.target.closest("#kcBtn").classList.toggle("flip", kFlip); } if (e.target.closest("#kcNext")) { kI++; kFlip = false; drawKCard(1); } if (e.target.closest("#kcPrev")) { kI--; kFlip = false; drawKCard(-1); } });
+/* ---------- cari cepat di beranda ---------- */
+let qHits = [];
+$("qSearch").addEventListener("input", () => {
+ const q = normK($("qSearch").value.trim()); qHits = [];
+ if (q.length >= 2) {
+  BANK.kamus.forEach(v => { if (normK(v.slice(0, 4).join(" ")).includes(q)) qHits.push({k:"Kamus", t:`${v[0]} → ${v[1]} → ${v[2]}`, s:v[3], go:() => { go("kamus"); $("kSearch").value = v[0]; drawKamus(); }}); });
+  BANK.grammar.forEach(g => { if (normK(g[0] + " " + g[5]).includes(q)) qHits.push({k:"Rumus", t:g[0], s:LV[lvOf(g[1])].nama, go:() => { if (RANK[lvOf(g[1])] > RANK[lv]) { gLv = "semua"; drawRumus(); } go("rumus"); setTimeout(() => document.querySelector(`.gcard[data-topic="${CSS.escape(g[0])}"]`)?.scrollIntoView({block:"center", behavior:"smooth"}), 420); }}); });
+  list().forEach((m,i) => { if (normK(m.t + " " + m.k).includes(q)) qHits.push({k:"Materi", t:m.t, s:m.k, go:() => { go("materi"); setTimeout(() => openReader(i), 300); }}); });
+ }
+ $("qRes").innerHTML = q.length < 2 ? "" : qHits.length ? qHits.slice(0, 8).map((x,i) => `<li><button type="button" data-qi="${i}"><span class="k">${x.k}</span><b>${esc(x.t)}</b><span class="s">${esc(x.s)}</span></button></li>`).join("") : `<li class="note">Tidak ada hasil untuk “${esc($("qSearch").value)}”.</li>`;
+});
+$("qRes").addEventListener("click", e => { const b = e.target.closest("[data-qi]"); if (b) qHits[+b.dataset.qi]?.go(); });
+
 /* ---------- panduan singkat ---------- */
 const mob = () => matchMedia("(max-width:900px)").matches;
 const navA = p => document.querySelector((mob() ? "#bottombar" : "#tabs") + ` a[data-p=${p}]`);
 const TOUR = [
- {ic:"logo", t:"Selamat datang di English Learn!", d:"Panduan ini cuma 6 langkah, kurang dari satu menit. Kamu bisa melewatinya kapan saja."},
+ {ic:"logo", t:"Selamat datang di English Learn!", d:"Panduan ini cuma 7 langkah, kurang dari satu menit. Kamu bisa melewatinya kapan saja."},
  {ic:"🎒", t:"Pilih jenjangmu", d:"Tekan SD, SMP, SMA, atau Lanjut. Materi, kuis, dan warna web akan menyesuaikan jenjang yang kamu pilih.", el:() => $("lvSeg")},
  {ic:"🧭", t:"Pindah halaman lewat menu", d:"Semua halaman ada di menu ini: Beranda, Materi, Kuis, Ranking, dan Media.", el:() => mob() ? $("bottombar") : $("tabs")},
- {ic:"📖", t:"Baca materi", d:"Buka satu materi, tekan 🔊 untuk mendengar contoh kalimat, lalu geser ke kiri atau kanan untuk pindah ke materi berikutnya.", el:() => navA("materi")},
+ {ic:"📖", t:"Baca materi", d:"Di halaman Materi ada tiga bagian: Materi, Rumus grammar, dan Kamus V1–V2–V3 dengan kartu hafalan. Tekan 🔊 untuk mendengar pelafalan.", el:() => navA("materi")},
+ {ic:"📅", t:"Latihan Harian", d:"Setiap hari ada 10 soal baru untuk jenjangmu. Kerjakan tiap hari untuk menjaga api 🔥 hari berturut-turut. Ada juga Cari cepat untuk kamus dan rumus.", el:() => $("dailyCard")},
  {ic:"✍️", t:"Kerjakan kuis", d:"Isi nama panggilan dan kelas, pilih keterampilan, lalu jawab 10 soal satu per satu. Skormu langsung dinilai.", el:() => navA("kuis")},
  {ic:"🏆", t:"Lihat ranking", d:"Bandingkan skormu dengan siswa lain di ranking bersama. Tekan tombol ? di atas kalau ingin membuka panduan ini lagi.", el:() => navA("ranking")}
 ];
@@ -860,6 +1059,7 @@ function swipe(el, fn){
  el.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) fn(dx < 0 ? 1 : -1); }, {passive:true});
 }
 swipe($("rBody"), d => openReader(cur + d, d));
+swipe($("kCard"), d => { kI += d; kFlip = false; drawKCard(d); });
 swipe($("qbox"), d => { if (stepOn) showStep(si + d, d); });
 $("mCats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kat = b.dataset.k; drawMateri(); });
 $("topics").addEventListener("click", e => { const b = e.target.closest(".tcard"); if (b) openReader(+b.dataset.i); });
@@ -874,7 +1074,7 @@ $("qbox").addEventListener("change", () => { startT(); markDots(); });
 $("qbox").addEventListener("keydown", e => { if (e.key === "Enter" && stepOn && e.target.matches(".q input[type=text]")) { e.preventDefault(); showStep(si + 1, 1); setTimeout(() => steps[si].querySelector("input")?.focus(), 50); } });
 $("qbox").addEventListener("input", e => { startT(); markDots(); if (e.target.id === "tulis") $("wc").textContent = `${words(e.target.value)} kata · target minimal ${KUIS[lv].writing.tugas.min}`; });
 $("qbox").addEventListener("click", e => {
- const b = e.target.closest("button"); if (!b) return; const Q = KUIS[lv][sk];
+ const b = e.target.closest("button"); if (!b) return; const Q = getQ();
  if (b.id === "cek") score();
  if (b.id === "ulang") { drawQuiz(); $("qbox").scrollIntoView({block:"start", behavior:"smooth"}); }
  if (b.id === "stNext") showStep(si + 1, 1);
@@ -901,7 +1101,7 @@ $("lbReset").addEventListener("click", () => { if (!resetArm) { resetArm = 1; $(
 $("mdLv").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdLv = b.dataset.ml; drawMedia(); });
 $("mdJn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdJn = b.dataset.mj; drawMedia(); });
 
-drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats();
+drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats(); drawDaily(); drawRumus(); drawKamus(); loadBank();
 show(location.hash.slice(1), true); theme();
 if (!store.get("el-tour", 0) && page === "beranda") setTimeout(tourOpen, 900);
 fetch("https://rayenglishlearn.goatcounter.com/counter/TOTAL.json").then(r => r.json()).then(j => { if (j.count != null) { $("stVis").textContent = j.count; $("stVis").parentElement.hidden = false; } }).catch(() => {});
