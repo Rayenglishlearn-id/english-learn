@@ -147,11 +147,11 @@ textarea{width:100%;min-height:200px;line-height:1.6}
 </style>
 <section id="kuis"><div class="wrap">
  <div class="lvhead"><h2>Kuis 4 keterampilan</h2><span class="chip" id="kChip"></span></div>
- <p class="lead">Setiap keterampilan berisi 10 soal sesuai jenjang yang dipilih. Skor, predikat, dan waktumu tersimpan di papan ranking. Isi nama dan kelas dulu supaya skormu tercatat.</p>
+ <p class="lead">Setiap keterampilan berisi 10 soal sesuai jenjang yang dipilih. Skor, predikat, dan waktumu tersimpan di papan ranking. Isi nama panggilan dan kelas dulu supaya skormu tercatat di ranking bersama.</p>
  <div class="who">
-  <label for="nm">Nama<input id="nm" autocomplete="name" placeholder="Nama lengkap"></label>
-  <label for="kl">Kelas<input id="kl" placeholder="mis. XI-2" style="width:120px"></label>
-  <span class="note" id="whoNote">Nama dan kelas tersimpan di perangkat ini.</span>
+  <label for="nm">Nama panggilan<input id="nm" autocomplete="nickname" maxlength="20" placeholder="mis. Rara"></label>
+  <label for="kl">Kelas<input id="kl" maxlength="10" placeholder="mis. XI-2" style="width:120px"></label>
+  <span class="note" id="whoNote">Nama panggilan dan kelas akan tampil di ranking publik. Jangan pakai nama lengkap, nomor HP, atau data pribadi lain.</span>
  </div>
  <div class="skills" id="skills" role="group" aria-label="Pilih keterampilan"></div>
  <div class="qbox" id="qbox" aria-live="polite"></div>
@@ -169,15 +169,17 @@ table.lb{width:100%;border-collapse:collapse;font-size:15px}.lb th,.lb td{paddin
 .grade{display:inline-block;min-width:28px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700;color:#fff}
 .rubtab{width:100%;border-collapse:collapse;font-size:15px}.rubtab td{padding:9px 8px;border-bottom:1px solid var(--line)}
 .myrep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.myrep div{background:var(--bg);border-radius:14px;padding:12px}.myrep b{display:block;font:800 26px Outfit,sans-serif}.myrep span{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}.seg button{border:0;background:transparent;font:600 14px inherit;font-family:inherit;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--ink);min-height:40px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .badge{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:14px}.badge i{font-style:normal;font-size:34px}
 </style>
 <section id="ranking"><div class="wrap">
  <h2>Papan ranking</h2>
- <p class="lead">Skor terbaik setiap siswa untuk setiap kuis. Ranking diurutkan dari skor tertinggi, lalu waktu tercepat. Ranking ini tersimpan di perangkat yang sedang dipakai, jadi cocok untuk lomba di laptop kelas atau proyektor. Siswa yang belajar di HP masing-masing bisa mengirim skornya ke guru.</p>
+ <p class="lead">Skor terbaik setiap siswa untuk setiap kuis, diurutkan dari skor tertinggi lalu waktu tercepat. <b>Ranking bersama</b> berisi skor semua pengguna dari HP atau laptop mana pun. <b>Perangkat ini</b> hanya berisi skor di perangkat yang sedang dipakai, cocok untuk lomba di laptop kelas.</p>
  <div class="rgrid">
   <div class="panel">
-   <div class="filters"><select id="fLv" aria-label="Filter jenjang"></select><select id="fSk" aria-label="Filter keterampilan"></select></div>
+   <div class="filters"><div class="seg" id="lbMode" role="group" aria-label="Jenis ranking"><button type="button" data-m="online" aria-pressed="true">🌐 Ranking bersama</button><button type="button" data-m="local" aria-pressed="false">💻 Perangkat ini</button></div><select id="fLv" aria-label="Filter jenjang"></select><select id="fSk" aria-label="Filter keterampilan"></select></div>
    <div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Predikat</th><th>Waktu</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+   <p class="note" id="lbMeta" style="margin:10px 0 0"></p>
    <div class="row" style="margin-top:14px"><button class="btn alt" type="button" id="lbCopy">Salin ranking</button><button class="btn alt" type="button" id="lbReset">Hapus ranking</button><span class="note" id="lbInfo"></span></div>
   </div>
   <div class="panel">
@@ -260,7 +262,7 @@ let board = store.get("el-board", []);
 function drawPick(){
  $("pick").innerHTML = Object.entries(LV).map(([k,v]) => `<button type="button" data-lv="${k}" aria-pressed="${k===lv}"><b>${v.nama}</b><span>${v.sub} · ${v.cefr}</span></button>`).join("");
  const nT = Object.values(MATERI).reduce((a,l) => a + l.length, 0);
- $("stats").innerHTML = `<div><b>${nT}</b>topik materi</div><div><b>${Object.keys(KUIS).length*40}</b>soal latihan</div><div><b>${MEDIA.length + MEDIA_GURU.length}</b>media belajar</div>`;
+ $("stats").innerHTML = `<div><b>${nT}</b>topik materi</div><div><b>${Object.keys(KUIS).length*40}</b>soal latihan</div><div><b>${MEDIA.length + MEDIA_GURU.length}</b>media belajar</div><div hidden><b id="stPlay">0</b>siswa di ranking</div><div hidden><b id="stVis">0</b>pengunjung</div>`;
 }
 
 /* ---------- materi ---------- */
@@ -354,8 +356,8 @@ function score(){
  const s = Math.round(benar / total * 100), g = grade(s), dur = t0 ? Math.round((Date.now() - t0) / 1000) : null;
  const nm = $("nm").value.trim(), kl = $("kl").value.trim();
  let saved = "";
- if (nm) { board.push({nm, kl, lv, sk, s, t: dur, d: Date.now()}); store.set("el-board", board); saved = "Skormu sudah masuk papan ranking."; drawBoard(); }
- else saved = "Isi nama di atas supaya skormu masuk papan ranking.";
+ if (nm) { board.push({nm, kl, lv, sk, s, t: dur, d: Date.now()}); store.set("el-board", board); saved = `<span id="kirimStatus">Mengirim skor ke ranking bersama…</span>`; drawBoard(); kirimSkor({nm, kl, lv, sk, s, t: dur}); }
+ else saved = "Isi nama panggilan di atas supaya skormu masuk papan ranking.";
  const stars = "★".repeat(g[5]) + "☆".repeat(5 - g[5]);
  $("hasilSkor").innerHTML = `<div class="result"><div class="big">${s}<small>Predikat ${g[1]}</small></div><div><div class="stars" aria-label="${g[5]} dari 5 bintang">${stars}</div><h4>${g[2]}</h4><p>${g[3]} ${sk==="speaking" ? "" : `Benar ${Math.round(benar)} dari ${total} soal.`} Waktu: ${fmtT(dur)}. ${saved}</p><div class="row"><button class="btn" type="button" id="kirim">Salin skor untuk guru</button><a class="btn alt" href="#ranking" style="text-decoration:none;display:inline-flex;align-items:center">Lihat ranking</a><span class="note" id="kirimInfo" style="color:#fff"></span></div></div></div>`;
  $("hasilSkor").dataset.txt = `English Learn – ${LV[lv].nama} – ${SK[sk][0]}\nNama: ${nm || "-"} (${kl || "-"})\nSkor: ${s} (${g[1]} – ${g[2]})\nWaktu: ${fmtT(dur)}\nTanggal: ${new Date().toLocaleString("id-ID")}`;
@@ -381,10 +383,36 @@ function best(lvF, skF){
  });
  return [...m.values()].sort((a,b) => b.s - a.s || (a.t ?? 1e9) - (b.t ?? 1e9));
 }
+const SCORE_API = "https://script.google.com/macros/s/AKfycbydgZ6tNxqD9Nde3yyfH52pvRM3pfaryVrr5S1TW2bqh9elxiyJ3Kf7hKa_ctx5ntgC/exec";
+let lbMode = "online", shown = [], onCache = {}, onReq = 0;
+function kirimSkor(d){
+ const st = () => $("kirimStatus");
+ fetch(SCORE_API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(d)})
+  .then(r => r.json()).then(j => {
+   if (j.ok) { if (st()) st().textContent = "Skormu sudah masuk ranking bersama 🌐"; delete onCache[d.lv + ":" + d.sk]; if (lbMode === "online") drawBoard(); loadStats(); }
+   else if (st()) st().textContent = j.error === "too_fast" ? "Skor tersimpan di perangkat ini. Tunggu sebentar sebelum mengirim lagi ke ranking bersama." : "Skor tersimpan di perangkat ini, tapi belum masuk ranking bersama.";
+  }).catch(() => { if (st()) st().textContent = "Skor tersimpan di perangkat ini. Ranking bersama belum bisa dihubungi, periksa internet."; });
+}
+function loadStats(){
+ fetch(SCORE_API + "?action=stats").then(r => r.json()).then(j => { if (j.ok && $("stPlay")) { $("stPlay").textContent = j.players; $("stPlay").parentElement.hidden = false; } }).catch(() => {});
+}
+function rowHTML(r, i, me){ const g = grade(r.s); return `<tr class="${String(r.nm).toLowerCase()===me && me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }
 function drawBoard(){
- const fl = $("fLv").value || lv, fs = $("fSk").value || "reading";
- const rows = best(fl, fs).slice(0, 20), me = $("nm").value.trim().toLowerCase();
- $("lbBody").innerHTML = rows.length ? rows.map((r,i) => { const g = grade(r.s); return `<tr class="${r.nm.toLowerCase()===me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }).join("") : `<tr><td colspan="6" class="note">Belum ada skor. Kerjakan kuis dan isi nama supaya muncul di sini.</td></tr>`;
+ const fl = $("fLv").value || lv, fs = $("fSk").value || "reading", me = $("nm").value.trim().toLowerCase();
+ $("lbReset").hidden = lbMode === "online";
+ if (lbMode === "online") {
+  const key = fl + ":" + fs, put = j => { shown = j.rows || []; $("lbBody").innerHTML = shown.length ? shown.map((r,i) => rowHTML(r, i, me)).join("") : `<tr><td colspan="6" class="note">Belum ada skor di ranking bersama untuk kuis ini. Jadilah yang pertama!</td></tr>`; $("lbMeta").textContent = `20 besar dari ${j.players || 0} siswa · diperbarui ${new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"})}`; };
+  if (onCache[key]) put(onCache[key]);
+  else {
+   $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Memuat ranking bersama…</td></tr>`; $("lbMeta").textContent = "";
+   const id = ++onReq;
+   fetch(SCORE_API + "?lv=" + encodeURIComponent(fl) + "&sk=" + encodeURIComponent(fs)).then(r => r.json()).then(j => { if (!j.ok) throw 0; onCache[key] = j; if (id === onReq && lbMode === "online") put(j); })
+    .catch(() => { if (id === onReq && lbMode === "online") { shown = []; $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Ranking bersama belum bisa dimuat. Periksa internet, atau pilih “Perangkat ini”.</td></tr>`; } });
+  }
+ }
+ const rows = best(fl, fs).slice(0, 20);
+ if (lbMode === "local") { shown = rows; $("lbMeta").textContent = "Hanya skor yang dikerjakan di perangkat ini."; }
+ if (lbMode === "local") $("lbBody").innerHTML = rows.length ? rows.map((r,i) => { const g = grade(r.s); return `<tr class="${r.nm.toLowerCase()===me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }).join("") : `<tr><td colspan="6" class="note">Belum ada skor. Kerjakan kuis dan isi nama supaya muncul di sini.</td></tr>`;
  const mine = board.filter(r => r.nm.toLowerCase() === me && me), rep = {};
  mine.forEach(r => { const k = r.lv + ":" + r.sk; rep[k] = Math.max(rep[k] ?? 0, r.s); });
  const skL = Object.keys(SK).map(k => rep[lv + ":" + k]);
@@ -441,14 +469,17 @@ $("qbox").addEventListener("click", e => {
 });
 ["nm","kl"].forEach(id => { $(id).value = store.get("el-" + id, ""); $(id).addEventListener("change", () => { store.set("el-" + id, $(id).value.trim()); drawBoard(); }); });
 $("fLv").addEventListener("change", drawBoard); $("fSk").addEventListener("change", drawBoard);
-$("lbCopy").addEventListener("click", () => { const rows = best($("fLv").value, $("fSk").value).slice(0,20); copy(`Ranking English Learn – ${LV[$("fLv").value].nama} – ${SK[$("fSk").value][0]}\n` + rows.map((r,i) => `${i+1}. ${r.nm} (${r.kl || "-"}) – ${r.s} (${grade(r.s)[1]}) – ${fmtT(r.t)}`).join("\n"), $("lbInfo")); });
+$("lbMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lbMode = b.dataset.m; $("lbMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (lbMode === "online") onCache = {}; drawBoard(); });
+$("lbCopy").addEventListener("click", () => { const rows = shown; copy(`Ranking English Learn – ${LV[$("fLv").value].nama} – ${SK[$("fSk").value][0]}\n` + rows.map((r,i) => `${i+1}. ${r.nm} (${r.kl || "-"}) – ${r.s} (${grade(r.s)[1]}) – ${fmtT(r.t)}`).join("\n"), $("lbInfo")); });
 let resetArm = 0;
 $("lbReset").addEventListener("click", () => { if (!resetArm) { resetArm = 1; $("lbReset").textContent = "Yakin? Klik lagi untuk menghapus"; setTimeout(() => { resetArm = 0; $("lbReset").textContent = "Hapus ranking"; }, 4000); return; } board = []; store.set("el-board", board); resetArm = 0; $("lbReset").textContent = "Hapus ranking"; $("lbInfo").textContent = "Ranking di perangkat ini sudah dihapus."; drawBoard(); });
 $("mdLv").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdLv = b.dataset.ml; drawMedia(); });
 $("mdJn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdJn = b.dataset.mj; drawMedia(); });
 
-drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia();
+drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats();
+fetch("https://rayenglishlearn.goatcounter.com/counter/TOTAL.json").then(r => r.json()).then(j => { if (j.count != null) { $("stVis").textContent = j.count; $("stVis").parentElement.hidden = false; } }).catch(() => {});
 }
 </script>
+<script data-goatcounter="https://rayenglishlearn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
