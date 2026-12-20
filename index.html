@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Belajar Bahasa Inggris</title>
+<meta name="claude:search" content="Portal web sederhana berisi kumpulan media pembelajaran Bahasa Inggris buatan guru: materi, video, kuis, LKPD, dan game. Siswa mencari, memilih kategori, lalu membuka media lewat tombol. Tampilan cerah dengan kartu berwarna dan ilustrasi buku dan layar. Mirip halaman linktree atau e-learning sekolah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--soft:light-dark(#eef2ff,#182046);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#4b5075,#b6bbdc);--blue:#2448d8;--blue2:light-dark(#2448d8,#5b7bff);--coral:#ff6b4a;--line:light-dark(#dfe3f5,#2a3366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-top:40px;padding-bottom:48px}
+.hero nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-weight:600}
+.hero nav span{font-family:Outfit,sans-serif;font-size:20px;font-weight:800}
+.hero nav a{text-decoration:none;opacity:.9}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:16px 0 24px}
+.who{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:99px;font-size:14px}
+.who b{color:#ffd8cf}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:24px}.hero svg{max-height:220px;order:-1}}
+</style>
+<header class="hero">
+  <div class="wrap" style="display:block;padding:0 20px">
+    <nav><span>Media Belajar</span><a href="#media">Lihat semua media</a></nav>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1>Semua media belajar Bahasa Inggris, di satu tempat</h1>
+      <p>Pilih materi, tonton video, kerjakan kuis, dan unduh LKPD untuk kelas XI. Cukup cari atau pilih kategori, lalu klik tombol Buka.</p>
+      <div class="who">Disusun oleh <b id="guru">Nama Guru</b> · PPG Bahasa Inggris</div>
+    </div>
+    <svg viewBox="0 0 420 320" role="img" aria-label="Ilustrasi laptop, buku, dan kartu kuis">
+      <rect x="40" y="250" width="340" height="14" rx="7" fill="#1733a8"/>
+      <rect x="80" y="70" width="230" height="160" rx="14" fill="#fff"/>
+      <rect x="94" y="84" width="202" height="118" rx="8" fill="#ffe7e1"/>
+      <circle cx="195" cy="143" r="30" fill="#ff6b4a"/>
+      <path d="M186 128 L212 143 L186 158 Z" fill="#fff"/>
+      <rect x="60" y="230" width="270" height="20" rx="6" fill="#dfe6ff"/>
+      <rect x="300" y="150" width="90" height="100" rx="6" fill="#ffd166" transform="rotate(8 345 200)"/>
+      <rect x="292" y="168" width="90" height="82" rx="6" fill="#ff6b4a" transform="rotate(-6 337 209)"/>
+      <text x="312" y="215" font-family="Outfit" font-weight="800" font-size="30" fill="#fff" transform="rotate(-6 337 209)">ABC</text>
+      <rect x="20" y="40" width="96" height="62" rx="12" fill="#fff" transform="rotate(-8 68 71)"/>
+      <text x="36" y="78" font-family="Outfit" font-weight="800" font-size="22" fill="#2448d8" transform="rotate(-8 68 71)">Quiz?</text>
+      <circle cx="350" cy="60" r="10" fill="#ffd166"/><circle cx="380" cy="100" r="6" fill="#fff" opacity=".6"/><circle cx="40" cy="170" r="7" fill="#ffd166"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+#media{padding:40px 0 56px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.bar h2{font-size:32px}
+#q{font:16px Inter,sans-serif;padding:12px 16px;border:2px solid var(--line);border-radius:12px;width:min(360px,100%);background:var(--bg);color:var(--ink);min-height:48px}
+#q:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:600 15px Inter,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 16px;border-radius:99px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.tabs small{opacity:.7;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--soft);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;color:#fff}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.meta{font-size:13px;color:var(--mute)}
+.open{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px;min-height:44px}
+.open:hover{background:var(--coral);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<main id="media" class="wrap">
+  <div class="bar">
+    <h2>Daftar media</h2>
+    <input id="q" type="search" placeholder="Cari judul atau topik, mis. narrative" aria-label="Cari media">
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Kategori"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Isi di atas masih contoh. Ganti dengan media milikmu.</p>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>Media Belajar Bahasa Inggris · Kelas XI</span><span>Dibuat untuk pembelajaran PPG</span></div></footer>
+
+<script>
+{
+/* ===== EDIT DI SINI: daftar media ===== */
+const MEDIA = [
+  {judul:"Narrative Text: Legends", kategori:"Materi", topik:"Narrative text", ket:"Slide materi tentang struktur dan ciri kebahasaan teks naratif.", link:"https://www.canva.com/"},
+  {judul:"Video: Malin Kundang Story", kategori:"Video", topik:"Narrative text", ket:"Video cerita rakyat untuk latihan listening dan menemukan orientation, complication, resolution.", link:"https://www.youtube.com/"},
+  {judul:"Quiz: Past Tense Check", kategori:"Kuis", topik:"Grammar", ket:"10 soal pilihan ganda simple past dan past continuous.", link:"https://quizizz.com/"},
+  {judul:"LKPD Analytical Exposition", kategori:"LKPD", topik:"Analytical exposition", ket:"Lembar kerja kelompok: menyusun thesis, arguments, dan reiteration.", link:"https://drive.google.com/"},
+  {judul:"Wordwall: Vocabulary Match", kategori:"Game", topik:"Vocabulary", ket:"Game mencocokkan kosakata dengan artinya, bisa dimainkan berulang.", link:"https://wordwall.net/"},
+  {judul:"Offering Help & Suggestions", kategori:"Materi", topik:"Expressions", ket:"Ringkasan ungkapan memberi saran dan tawaran beserta contoh dialog.", link:"https://www.canva.com/"}
+];
+/* ===================================== */
+const WARNA = {Materi:"#2448d8",Video:"#e0412b",Kuis:"#8a3ffc",LKPD:"#0f8a6a",Game:"#d97706"};
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kats = ["Semua",...new Set(MEDIA.map(m=>m.kategori))];
+let aktif = "Semua";
+const tabs = document.getElementById("tabs"), grid = document.getElementById("grid"), q = document.getElementById("q");
+
+function drawTabs(){
+  tabs.innerHTML = kats.map(k=>{
+    const n = k==="Semua"?MEDIA.length:MEDIA.filter(m=>m.kategori===k).length;
+    return `<button type="button" data-k="${esc(k)}" aria-pressed="${k===aktif}">${esc(k)}<small>${n}</small></button>`;
+  }).join("");
+}
+function draw(){
+  const s = q.value.trim().toLowerCase();
+  const list = MEDIA.filter(m=>(aktif==="Semua"||m.kategori===aktif) && (!s || [m.judul,m.topik,m.ket].join(" ").toLowerCase().includes(s)));
+  grid.innerHTML = list.length ? list.map(m=>`
+    <article class="card">
+      <span class="tag" style="background:${WARNA[m.kategori]||"#4b5075"}">${esc(m.kategori)}</span>
+      <h3>${esc(m.judul)}</h3>
+      <p>${esc(m.ket)}</p>
+      <span class="meta">Topik: ${esc(m.topik)}</span>
+      <a class="open" href="${esc(m.link)}" target="_blank" rel="noopener">Buka media ↗</a>
+    </article>`).join("") : `<div class="empty">Tidak ada media yang cocok. Coba kata kunci lain.</div>`;
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;aktif=b.dataset.k;drawTabs();draw();});
+q.addEventListener("input",draw);
+addEventListener("claude:export",e=>e.detail.setRows("#grid",MEDIA.map(m=>({Judul:m.judul,Kategori:m.kategori,Topik:m.topik,Keterangan:m.ket,Link:m.link}))));
+drawTabs();draw();
+}
+</script>
+</body>
+</html>
