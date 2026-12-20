@@ -4,20 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Learn – Media Belajar Bahasa Inggris SD, SMP, SMA</title>
-<meta name="description" content="Media belajar Bahasa Inggris lengkap untuk SD, SMP, SMA/SMK, dan tingkat lanjut sesuai Kurikulum Merdeka (CP BSKAP 046/H/KR/2025). Materi, kuis reading, listening, writing, dan speaking.">
+<meta name="description" content="Media belajar Bahasa Inggris lengkap untuk SD, SMP, SMA/SMK, dan tingkat lanjut sesuai Kurikulum Merdeka. Materi dengan contoh, kuis reading, listening, writing, speaking, skor, dan ranking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--soft:light-dark(#eef2ff,#182046);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#4b5075,#b6bbdc);--blue:#2448d8;--blue2:light-dark(#2448d8,#6d89ff);--coral:#ff6b4a;--ok:light-dark(#0f8a4a,#4fd18b);--bad:light-dark(#c62d1f,#ff8a7a);--line:light-dark(#dfe3f5,#2a3366)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--soft:light-dark(#eef2ff,#182046);--soft2:light-dark(#f6f8ff,#141b3d);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#4b5075,#b6bbdc);--blue:#2448d8;--blue2:light-dark(#2448d8,#7d96ff);--coral:#ff6b4a;--ok:light-dark(#0f8a4a,#4fd18b);--bad:light-dark(#c62d1f,#ff8a7a);--gold:#f5b301;--line:light-dark(#dfe3f5,#2a3366)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:48px 0}section h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}.lead{color:var(--mute);max-width:44em;margin:0 0 24px}
-button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+section{padding:52px 0}section>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}.lead{color:var(--mute);max-width:46em;margin:0 0 24px}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .btn{border:0;border-radius:12px;padding:12px 18px;min-height:44px;font-weight:600;background:var(--ink);color:var(--bg)}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--coral);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}.pills button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -26,39 +30,34 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 <style>
 .hero{background:var(--blue);color:#fff}
 .hero nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;padding:18px 0}
-.hero nav b{font-family:Outfit,sans-serif;font-size:22px}
-.hero nav div{display:flex;flex-wrap:wrap;gap:4px 18px}.hero nav a{text-decoration:none;font-weight:500;opacity:.92;padding:8px 0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding:24px 0 56px}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-.hero p{font-size:17px;opacity:.93;margin:16px 0 26px;max-width:34em}
-.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.hero nav b{font-family:Outfit,sans-serif;font-size:22px}.hero nav div{display:flex;flex-wrap:wrap;gap:4px 18px}.hero nav a{text-decoration:none;font-weight:500;opacity:.92;padding:8px 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding:20px 0 56px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}.hero p{font-size:17px;opacity:.93;margin:16px 0 24px;max-width:34em}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px}
 .pick button{text-align:left;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;min-height:72px}
 .pick button b{display:block;font-family:Outfit,sans-serif;font-size:20px}.pick button span{font-size:13px;opacity:.85}
 .pick button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}.stats div b{display:block;font:800 30px Outfit,sans-serif}.stats div{font-size:14px;opacity:.9}
 .ladder{width:100%;height:auto;max-height:380px}
-@media(max-width:820px){.hgrid{grid-template-columns:1fr}.ladder{max-height:230px;order:-1}}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.ladder{max-height:220px;order:-1}}
 </style>
 <header class="hero">
  <div class="wrap">
-  <nav><b>English Learn</b><div><a href="#materi">Materi</a><a href="#kuis">Kuis</a><a href="#media">Media</a><a href="#rujukan">Rujukan</a></div></nav>
+  <nav><b>English Learn</b><div><a href="#materi">Materi</a><a href="#kuis">Kuis</a><a href="#ranking">Ranking</a><a href="#media">Media</a><a href="#rujukan">Rujukan</a></div></nav>
   <div class="hgrid">
    <div>
     <h1>Belajar Bahasa Inggris dari SD sampai tingkat lanjut</h1>
-    <p>Materi disusun mengikuti Capaian Pembelajaran Kurikulum Merdeka dan level CEFR. Pilih jenjangmu, baca ringkasannya, lalu latih reading, listening, writing, dan speaking langsung di sini.</p>
+    <p>Materi lengkap dengan penjelasan, contoh, dan terjemahan. Setelah membaca, uji kemampuanmu lewat kuis reading, listening, writing, dan speaking, lalu bersaing di papan ranking.</p>
     <div class="pick" id="pick" role="group" aria-label="Pilih jenjang"></div>
+    <div class="stats" id="stats"></div>
    </div>
    <svg class="ladder" viewBox="0 0 460 360" role="img" aria-label="Tangga jenjang belajar dari SD ke tingkat lanjut">
     <rect x="20" y="300" width="100" height="40" rx="8" fill="#ff6b4a"/><text x="70" y="327" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="20" fill="#fff">SD · A1</text>
     <rect x="125" y="240" width="100" height="100" rx="8" fill="#ffd166"/><text x="175" y="267" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="20" fill="#1733a8">SMP · A2</text>
     <rect x="230" y="170" width="100" height="170" rx="8" fill="#fff"/><text x="280" y="197" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="18" fill="#2448d8">SMA · B1–B2</text>
     <rect x="335" y="90" width="105" height="250" rx="8" fill="#8fb0ff"/><text x="387" y="117" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="19" fill="#0f1a66">Lanjut · B2+</text>
-    <g font-family="Outfit" font-weight="800" fill="#fff" opacity=".9">
-     <rect x="246" y="222" width="68" height="40" rx="8" fill="#2448d8"/><text x="280" y="248" text-anchor="middle" font-size="16">Reading</text>
-     <rect x="352" y="140" width="72" height="40" rx="8" fill="#2448d8"/><text x="388" y="166" text-anchor="middle" font-size="16">Speaking</text>
-     <rect x="141" y="285" width="68" height="40" rx="8" fill="#ff6b4a"/><text x="175" y="311" text-anchor="middle" font-size="16">Writing</text>
-    </g>
-    <path d="M60 280 C 120 200, 240 120, 390 60" stroke="#ffd166" stroke-width="4" stroke-dasharray="8 8" fill="none"/>
-    <path d="M378 48 l20 12 -22 8z" fill="#ffd166"/>
+    <g font-family="Outfit" font-weight="800" fill="#fff"><rect x="246" y="222" width="68" height="40" rx="8" fill="#2448d8"/><text x="280" y="248" text-anchor="middle" font-size="16">Reading</text><rect x="352" y="140" width="72" height="40" rx="8" fill="#2448d8"/><text x="388" y="166" text-anchor="middle" font-size="16">Speaking</text><rect x="141" y="285" width="68" height="40" rx="8" fill="#ff6b4a"/><text x="175" y="311" text-anchor="middle" font-size="16">Writing</text></g>
+    <path d="M60 280 C 120 200, 240 120, 390 60" stroke="#ffd166" stroke-width="4" stroke-dasharray="8 8" fill="none"/><path d="M378 48 l20 12 -22 8z" fill="#ffd166"/>
     <circle cx="60" cy="60" r="9" fill="#ffd166"/><circle cx="110" cy="120" r="5" fill="#fff" opacity=".6"/><circle cx="210" cy="60" r="6" fill="#fff" opacity=".5"/>
    </svg>
   </div>
@@ -66,90 +65,156 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 </header>
 
 <style>
-.lvhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;margin-bottom:6px}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--coral);color:#fff}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.cats button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
-.cats button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
-.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.topic{background:var(--soft);border-radius:18px;padding:18px 20px}
-.topic summary{cursor:pointer;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
-.topic summary::-webkit-details-marker{display:none}
-.topic summary h3{font-size:20px}.topic summary small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-.topic summary::after{content:"+";font:700 24px Outfit,sans-serif;color:var(--blue2);line-height:1}
-.topic[open] summary::after{content:"–"}
-.topic p{margin:12px 0 0}.topic .pola{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px}
-.topic .pola b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
-.topic blockquote{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--coral);background:var(--bg);border-radius:0 10px 10px 0;font-style:italic}
+.lvhead{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:8px}
+.prog{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 18px}.prog .bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--soft);overflow:hidden;max-width:420px}.prog .bar i{display:block;height:100%;background:var(--ok);width:0}
+#mCats{margin-bottom:20px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tcard{text-align:left;background:var(--soft);border:2px solid transparent;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;color:var(--ink);min-height:150px}
+.tcard:hover{border-color:var(--blue2)}
+.tcard .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
+.tcard h3{font-size:20px}.tcard p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tcard .go{font-weight:600;color:var(--blue2);font-size:15px}.tcard .done{color:var(--ok)}
 </style>
 <section id="materi"><div class="wrap">
  <div class="lvhead"><h2 id="mTitle">Materi</h2><span class="chip" id="mChip"></span></div>
  <p class="lead" id="mLead"></p>
- <div class="cats" id="mCats" role="group" aria-label="Jenis materi"></div>
+ <div class="prog"><span id="progTxt" class="note"></span><div class="bar"><i id="progBar"></i></div></div>
+ <div class="pills" id="mCats" role="group" aria-label="Jenis materi"></div>
  <div class="topics" id="topics"></div>
 </div></section>
 
 <style>
+dialog#reader{width:min(860px,100%);max-height:100dvh;margin:auto;padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink)}
+dialog#reader::backdrop{background:rgba(8,12,40,.6)}
+@media(max-width:700px){dialog#reader{border-radius:0;height:100dvh;max-width:100%}}
+.rhead{position:sticky;top:0;background:var(--blue);color:#fff;padding:20px 24px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;z-index:1}
+.rhead h3{font-size:clamp(24px,3.5vw,32px)}.rhead small{display:block;opacity:.85;margin-top:6px;font-size:14px}
+.rclose{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:12px;min-width:44px;min-height:44px;font-size:20px}
+.rbody{padding:8px 24px 24px}
+.rbody h4{font-size:20px;margin:26px 0 10px;display:flex;gap:10px;align-items:center}.rbody h4 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--soft);font-size:15px;color:var(--blue2)}
+.rbody p{margin:0 0 10px;font-size:17px;max-width:68ch}
+.rbody ul{margin:0;padding-left:22px}.rbody li{margin:4px 0}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}.ptab th,.ptab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.ptab th{font-size:13px;color:var(--mute);font-weight:600}.ptab td:first-child{font-weight:600;width:28%}.ptab td:last-child{font-style:italic}
+.exs{display:grid;gap:10px}.ex{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft2);border-radius:12px;padding:10px 12px}
+.ex button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ex b{display:block;font-weight:600}.ex span{color:var(--mute);font-size:15px}
+.full{background:var(--soft);border-radius:16px;padding:16px 18px}.full .lbl{font-size:12px;font-weight:700;color:var(--coral);text-transform:none;display:block;margin-top:10px}.full .lbl:first-child{margin-top:0}.full p{margin:2px 0 0;font-size:16px}
+.wrong{display:grid;gap:8px}.wrong div{border-radius:12px;padding:10px 12px;background:var(--soft2);font-size:15px}.wrong s{color:var(--bad)}.wrong b{color:var(--ok)}
+.remember{margin-top:24px;background:var(--gold);color:#2a1d00;border-radius:16px;padding:16px 18px;font-weight:600}
+.rfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:16px 24px 24px;border-top:1px solid var(--line)}
+</style>
+<dialog id="reader" aria-labelledby="rTitle">
+ <div class="rhead"><div><h3 id="rTitle"></h3><small id="rSub"></small></div><button class="rclose" type="button" id="rClose" aria-label="Tutup">✕</button></div>
+ <div class="rbody" id="rBody"></div>
+ <div class="rfoot"><div class="pills"><button type="button" id="rPrev">← Sebelumnya</button><button type="button" id="rNext">Berikutnya →</button></div><button class="btn" type="button" id="rDone">✓ Tandai sudah dibaca</button></div>
+</dialog>
+
+<style>
 #kuis{background:var(--soft)}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.who label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}.who input{width:min(240px,100%)}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.skills button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;min-height:64px;text-align:left}
+.skills button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;min-height:72px;text-align:left}
 .skills button b{display:block;font-family:Outfit,sans-serif;font-size:19px}.skills button span{font-size:13px;color:var(--mute)}
 .skills button[aria-pressed=true]{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
 @media(max-width:700px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qbox{background:var(--bg);border-radius:20px;padding:24px;display:grid;gap:18px}
-.qbox h3{font-size:24px}.qbox .hint{color:var(--mute);font-size:15px;margin:0}
-.passage{background:var(--soft);border-radius:14px;padding:16px 18px;line-height:1.7}
+.qbox>h3{font-size:24px}.hint{color:var(--mute);font-size:15px;margin:0}
+.part{display:grid;gap:14px;border-top:2px dashed var(--line);padding-top:18px}.part:first-of-type{border-top:0;padding-top:0}
+.part h4{font-size:19px}
+.passage{background:var(--soft);border-radius:14px;padding:16px 18px;line-height:1.75}
 .q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
 .q legend{font-weight:600;padding:0 6px}
 .q label{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:8px;min-height:44px;cursor:pointer}
-.q label:hover{background:var(--soft)}.q input{width:20px;height:20px;accent-color:var(--blue2)}
+.q label:hover{background:var(--soft)}.q input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--blue2)}
+.q input[type=text]{width:100%;margin-top:6px}
 .q.ok{border-color:var(--ok)}.q.no{border-color:var(--bad)}
 .fb{font-size:15px;margin:6px 6px 0}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.tag2{display:inline-block;font-size:12px;font-weight:700;color:var(--blue2);background:var(--soft);border-radius:99px;padding:2px 8px;margin-right:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.score{font:700 22px Outfit,sans-serif}
-textarea{width:100%;min-height:200px;font:16px/1.6 Inter,sans-serif;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:200px;line-height:1.6}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}.checks li{padding:8px 12px;border-radius:10px;background:var(--soft)}
 .checks .ok::before{content:"✓ ";color:var(--ok);font-weight:700}.checks .no::before{content:"✗ ";color:var(--bad);font-weight:700}
-.say{display:grid;gap:12px}.sayitem{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.sayitem{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
 .sayitem q{font-size:18px;font-weight:600;quotes:"“" "”"}.heard{font-size:15px;color:var(--mute)}
 .meter{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--ok);width:0}
 .rub{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
-.note{font-size:13px;color:var(--mute);margin:0}
+.result{border-radius:20px;padding:22px;background:var(--blue);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.result .big{font:800 64px/1 Outfit,sans-serif;text-align:center;min-width:130px}.result .big small{display:block;font-size:16px;font-weight:600;opacity:.85;margin-top:6px}
+.result h4{font-size:24px}.result p{margin:6px 0 12px;opacity:.92}.stars{color:var(--gold);font-size:26px;letter-spacing:3px}
+.result .btn{background:#fff;color:var(--blue)}.result .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+@media(max-width:560px){.result{grid-template-columns:1fr;text-align:center}.result .row{justify-content:center}}
 </style>
 <section id="kuis"><div class="wrap">
  <div class="lvhead"><h2>Kuis 4 keterampilan</h2><span class="chip" id="kChip"></span></div>
- <p class="lead">Kuis menyesuaikan jenjang yang kamu pilih. Reading dan listening dinilai otomatis. Writing dan speaking diberi umpan balik otomatis sebagai panduan, penilaian akhirnya tetap oleh guru.</p>
+ <p class="lead">Setiap keterampilan berisi 10 soal sesuai jenjang yang dipilih. Skor, predikat, dan waktumu tersimpan di papan ranking. Isi nama dan kelas dulu supaya skormu tercatat.</p>
+ <div class="who">
+  <label for="nm">Nama<input id="nm" autocomplete="name" placeholder="Nama lengkap"></label>
+  <label for="kl">Kelas<input id="kl" placeholder="mis. XI-2" style="width:120px"></label>
+  <span class="note" id="whoNote">Nama dan kelas tersimpan di perangkat ini.</span>
+ </div>
  <div class="skills" id="skills" role="group" aria-label="Pilih keterampilan"></div>
  <div class="qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
+.panel{background:var(--soft);border-radius:20px;padding:20px}
+.panel h3{font-size:22px;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+table.lb{width:100%;border-collapse:collapse;font-size:15px}.lb th,.lb td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.lb th{font-size:13px;color:var(--mute);font-weight:600}
+.lb td.n{font:800 18px Outfit,sans-serif;width:44px}.lb tr.me td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.medal1{color:#d4a000}.medal2{color:#8a94a6}.medal3{color:#b06a2c}
+.grade{display:inline-block;min-width:28px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700;color:#fff}
+.rubtab{width:100%;border-collapse:collapse;font-size:15px}.rubtab td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.myrep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.myrep div{background:var(--bg);border-radius:14px;padding:12px}.myrep b{display:block;font:800 26px Outfit,sans-serif}.myrep span{font-size:13px;color:var(--mute)}
+.badge{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:14px}.badge i{font-style:normal;font-size:34px}
+</style>
+<section id="ranking"><div class="wrap">
+ <h2>Papan ranking</h2>
+ <p class="lead">Skor terbaik setiap siswa untuk setiap kuis. Ranking diurutkan dari skor tertinggi, lalu waktu tercepat. Ranking ini tersimpan di perangkat yang sedang dipakai, jadi cocok untuk lomba di laptop kelas atau proyektor. Siswa yang belajar di HP masing-masing bisa mengirim skornya ke guru.</p>
+ <div class="rgrid">
+  <div class="panel">
+   <div class="filters"><select id="fLv" aria-label="Filter jenjang"></select><select id="fSk" aria-label="Filter keterampilan"></select></div>
+   <div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Predikat</th><th>Waktu</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+   <div class="row" style="margin-top:14px"><button class="btn alt" type="button" id="lbCopy">Salin ranking</button><button class="btn alt" type="button" id="lbReset">Hapus ranking</button><span class="note" id="lbInfo"></span></div>
+  </div>
+  <div class="panel">
+   <h3>Rapor saya</h3>
+   <div id="myRep"></div>
+   <h3 style="margin-top:8px">Rubrik nilai</h3>
+   <table class="rubtab" id="rubTab"></table>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.mfil{display:grid;gap:10px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .card{background:var(--soft);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;color:#fff}
-.card h3{font-size:20px}.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.open{display:inline-flex;justify-content:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px;min-height:44px}
-.open:hover{background:var(--coral);color:#fff}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff}
+.card h3{font-size:19px}.card p{margin:0;color:var(--mute);font-size:15px;flex:1}.card small{color:var(--mute);font-size:13px}
+.open{display:inline-flex;justify-content:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px;min-height:44px}.open:hover{background:var(--coral);color:#fff}
 </style>
 <section id="media"><div class="wrap">
- <h2>Media buatan guru</h2>
- <p class="lead">Slide, video, kuis, LKPD, dan game buatan sendiri untuk dipakai di kelas.</p>
+ <h2>Media &amp; sumber belajar</h2>
+ <p class="lead">Buku teks resmi Kurikulum Merdeka dari Kemendikdasmen dan situs belajar gratis yang terpercaya. Semua bisa dibuka tanpa biaya.</p>
+ <div class="mfil"><div class="pills" id="mdLv" role="group" aria-label="Filter jenjang media"></div><div class="pills" id="mdJn" role="group" aria-label="Filter jenis media"></div></div>
  <div class="grid" id="mgrid"></div>
- <p class="note" style="margin-top:14px">Kartu di atas masih contoh dan akan diganti dengan media asli.</p>
 </div></section>
 
 <style>
 #rujukan{background:var(--ink);color:var(--bg)}#rujukan .lead{color:inherit;opacity:.8}
-.cefr{display:grid;gap:10px;margin:8px 0 28px}
-.cefr div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center}
+.cefr{display:grid;gap:10px;margin:8px 0 28px}.cefr div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center}
 .cefr span.bar{display:block;height:34px;border-radius:8px;background:var(--coral);color:#fff;font:700 15px/34px Outfit,sans-serif;padding:0 12px;white-space:nowrap}
 .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.refs article{border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:16px;padding:18px}
-.refs h3{font-size:18px;margin-bottom:6px}.refs p{margin:0 0 10px;opacity:.85;font-size:15px}.refs a{font-weight:600}
+.refs article{border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:16px;padding:18px}.refs h3{font-size:18px;margin-bottom:6px}.refs p{margin:0 0 10px;opacity:.85;font-size:15px}.refs a{font-weight:600}
+footer{padding:26px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 </style>
 <section id="rujukan"><div class="wrap">
  <h2>Rujukan kurikulum</h2>
- <p class="lead">Target kemampuan tiap jenjang mengacu pada Capaian Pembelajaran Bahasa Inggris, yang memakai standar CEFR (Common European Framework of Reference for Languages).</p>
+ <p class="lead">Target kemampuan tiap jenjang mengacu pada Capaian Pembelajaran Bahasa Inggris yang memakai standar CEFR (Common European Framework of Reference for Languages).</p>
  <div class="cefr">
   <div><b>SD · Fase B–C</b><span class="bar" style="width:25%">A1</span></div>
   <div><b>SMP · Fase D</b><span class="bar" style="width:45%">A2</span></div>
@@ -163,266 +228,226 @@ textarea{width:100%;min-height:200px;font:16px/1.6 Inter,sans-serif;padding:14px
   <article><h3>Bahasa Inggris wajib di SD</h3><p>Berdasarkan Permendikdasmen No. 13 Tahun 2025, Bahasa Inggris menjadi mata pelajaran wajib mulai kelas III SD pada tahun ajaran 2027/2028.</p><a href="https://www.antaranews.com/berita/5570552/mendikdasmen-bahasa-inggris-mata-pelajaran-wajib-murid-sd-pada-2027">Berita Antara ↗</a></article>
  </div>
 </div></section>
+<footer><div class="wrap"><span>English Learn · Media Belajar Bahasa Inggris</span><span>Untuk siswa SD, SMP, SMA/SMK, dan tingkat lanjut</span></div></footer>
 
-<style>
-footer{padding:26px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-</style>
-<footer><div class="wrap"><span>English Learn · Media Belajar Bahasa Inggris</span><span id="guru">Disusun oleh guru Bahasa Inggris</span></div></footer>
-
+<script src="data/materi.js"></script>
+<script src="data/kuis.js"></script>
+<script src="data/media.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }};
 
-/* ========== JENJANG ========== */
 const LV = {
- sd:{nama:"SD",sub:"Kelas III–VI · Fase B–C",cefr:"CEFR A1",lead:"Mengenal kosakata dan ungkapan sehari-hari: menyapa, angka, warna, keluarga, benda di kelas, dan kegiatan harian. Kalimatnya pendek dan dekat dengan kehidupan anak."},
- smp:{nama:"SMP",sub:"Kelas VII–IX · Fase D",cefr:"CEFR A2",lead:"Memahami ide pokok dan detail teks sehari-hari, menulis kalimat sederhana dan majemuk, serta mulai menyampaikan dan mempertahankan pendapat."},
- sma:{nama:"SMA/SMK",sub:"Kelas X–XII · Fase E–F",cefr:"CEFR B1–B2",lead:"Menganalisis dan mengevaluasi teks fiksi dan nonfiksi, berargumen tentang isu terkini, serta menulis teks dengan struktur dan unsur kebahasaan yang lebih kompleks."},
- lanjut:{nama:"Lanjut",sub:"Tingkat Lanjut & persiapan kuliah",cefr:"CEFR B2+",lead:"Bahasa Inggris akademik: esai argumentatif, gaya formal, hedging, parafrase, presentasi, dan persiapan tes seperti TOEFL ITP dan IELTS."}
+ sd:{nama:"SD",sub:"Kelas III–VI · Fase B–C",cefr:"CEFR A1",lead:"Kosakata dan ungkapan sehari-hari: menyapa, angka, warna, keluarga, benda di kelas, hewan, kegiatan harian, dan anggota tubuh. Setiap materi dilengkapi contoh percakapan dan terjemahan."},
+ smp:{nama:"SMP",sub:"Kelas VII–IX · Fase D",cefr:"CEFR A2",lead:"Teks descriptive, recount, procedure, narrative, dan short functional text, plus grammar dan ungkapan yang paling sering dipakai. Setiap teks dilengkapi contoh lengkap dan strukturnya."},
+ sma:{nama:"SMA/SMK",sub:"Kelas X–XII · Fase E–F",cefr:"CEFR B1–B2",lead:"Teks report, explanation, exposition, discussion, news item, dan surat lamaran, serta passive voice, conditional, reported speech, dan modals."},
+ lanjut:{nama:"Lanjut",sub:"Tingkat Lanjut & persiapan kuliah",cefr:"CEFR B2+",lead:"Bahasa Inggris akademik: esai argumentatif, gaya formal, hedging, kohesi, parafrase, presentasi, membaca kritis, struktur lanjutan, dan persiapan TOEFL ITP serta IELTS."}
 };
+const SK = {reading:["Reading","10 soal · 2 teks"],listening:["Listening","10 soal · 2 audio"],writing:["Writing","10 soal + tugas menulis"],speaking:["Speaking","10 kalimat + bicara bebas"]};
+const GRADE = [[90,"A","Excellent","Luar biasa! Kamu sudah menguasai materi ini.","#0f8a4a",5],[80,"B","Very Good","Hebat! Tinggal sedikit lagi menuju sempurna.","#2448d8",4],[70,"C","Good","Bagus. Ulangi bagian yang salah supaya makin kuat.","#7a4fd8",3],[60,"D","Fair","Cukup. Baca lagi materinya, lalu coba lagi.","#d97706",2],[0,"E","Keep Trying","Jangan menyerah! Pelajari materinya dulu, lalu ulangi kuisnya.","#c62d1f",1]];
+const grade = s => GRADE.find(g => s >= g[0]);
+const BADGE = [[90,"💎","Platinum"],[80,"🥇","Gold"],[70,"🥈","Silver"],[0,"🥉","Bronze"]];
+const fmtT = s => s == null ? "–" : (s >= 60 ? Math.floor(s/60) + " mnt " : "") + (s % 60) + " dtk";
 
-/* ========== MATERI ==========
-   t judul · k jenis · r ringkasan · s pola/struktur · c contoh */
-const MATERI = {
- sd:[
-  {t:"Greetings & Introducing Myself",k:"Ungkapan",r:"Menyapa sesuai waktu dan memperkenalkan diri: nama, umur, dan asal.",s:"Hello / Good morning / Good afternoon · My name is … · I am … years old · I live in … · Nice to meet you.",c:"Good morning! My name is Rina. I am nine years old. Nice to meet you!"},
-  {t:"Numbers 1–100",k:"Kosakata",r:"Membilang benda, menyebut umur, dan harga. Perhatikan ejaan belasan (-teen) dan puluhan (-ty).",s:"one … ten · eleven, twelve, thirteen … · twenty, thirty, forty … · How many …? · How old …?",c:"How many pencils do you have? I have twelve pencils."},
-  {t:"Colours & Shapes",k:"Kosakata",r:"Menyebut warna dan bentuk benda di sekitar.",s:"red, blue, yellow, green, white, black · circle, square, triangle, rectangle · What colour is it? It is …",c:"What colour is the ball? It is red. It is a circle."},
-  {t:"My Family",k:"Kosakata",r:"Mengenalkan anggota keluarga dan pekerjaan mereka.",s:"father, mother, brother, sister, grandfather, grandmother · This is my … · He is / She is …",c:"This is my mother. She is a teacher. This is my brother. He is twelve years old."},
-  {t:"Things in the Classroom",k:"Kosakata",r:"Nama benda di kelas, kata sandang a/an, dan bentuk jamak.",s:"a book, a pencil, an eraser, a bag · What is this/that? · This is a … / These are …",c:"What is this? It is an eraser. These are my books."},
-  {t:"Animals",k:"Kosakata",r:"Mendeskripsikan hewan: ciri tubuh dan kemampuannya.",s:"It has … (four legs, a long tail) · It can … (fly, swim, climb) · It lives in …",c:"This is a cat. It has four legs and a long tail. It can climb trees."},
-  {t:"Daily Routines & Time",k:"Teks",r:"Menceritakan kegiatan harian dengan jam. Memakai simple present untuk I/you/we/they.",s:"I wake up / take a bath / go to school at … · What time is it? It is seven o'clock / half past six.",c:"I wake up at five o'clock. I have breakfast at six. I go to school at half past six."},
-  {t:"Likes & Dislikes",k:"Ungkapan",r:"Menyatakan suka dan tidak suka, terutama makanan dan hobi.",s:"I like … / I don't like … · Do you like …? Yes, I do. / No, I don't.",c:"Do you like fried rice? Yes, I do. I don't like spicy food."},
-  {t:"Days & Months",k:"Kosakata",r:"Nama hari dan bulan, serta menyebut tanggal ulang tahun.",s:"Monday … Sunday · January … December · Today is … · My birthday is in …",c:"Today is Monday. My birthday is in May."}
- ],
- smp:[
-  {t:"Descriptive Text",k:"Teks",r:"Menggambarkan orang, hewan, benda, atau tempat secara khusus.",s:"Struktur: Identification → Description · Bahasa: simple present, kata sifat, have/has.",c:"Borobudur is a Buddhist temple in Magelang, Central Java. It is made of grey volcanic stone and has hundreds of relief panels."},
-  {t:"Recount Text",k:"Teks",r:"Menceritakan pengalaman masa lalu secara berurutan.",s:"Struktur: Orientation → Events → Reorientation · Bahasa: simple past, first, then, after that, finally.",c:"Last holiday, I visited my grandmother in Jepara. First, we went to the beach. After that, we bought wood carvings."},
-  {t:"Procedure Text",k:"Teks",r:"Memberi petunjuk cara membuat atau melakukan sesuatu.",s:"Struktur: Goal → Materials → Steps · Bahasa: kalimat perintah (imperative), urutan langkah.",c:"How to make iced tea: First, boil the water. Then, add a tea bag and sugar. Finally, pour it over ice."},
-  {t:"Narrative Text",k:"Teks",r:"Cerita fiksi atau legenda dengan konflik dan penyelesaian.",s:"Struktur: Orientation → Complication → Resolution → (Coda) · Bahasa: simple past, past continuous, kalimat langsung.",c:"Once upon a time, a poor widow lived with her son, Malin Kundang. One day, he sailed away to find work…"},
-  {t:"Short Functional Texts",k:"Teks",r:"Teks pendek untuk keperluan sehari-hari: notice, announcement, invitation, greeting card, label.",s:"Ciri: singkat, jelas, langsung ke tujuan · Perhatikan siapa pembaca dan apa yang diminta.",c:"NOTICE: Please keep the library quiet. Mobile phones must be switched off."},
-  {t:"Simple Present vs Present Continuous",k:"Grammar",r:"Kebiasaan atau fakta (simple present) dibanding kegiatan yang sedang berlangsung (present continuous).",s:"S + V1(s/es) · S + am/is/are + V-ing · Kata kunci: usually, every day ↔ now, at the moment.",c:"She usually walks to school, but today she is riding a bike."},
-  {t:"Simple Past & Past Continuous",k:"Grammar",r:"Kejadian selesai di masa lalu dan kejadian yang sedang berlangsung saat kejadian lain terjadi.",s:"S + V2 · S + was/were + V-ing · when / while.",c:"I was reading a book when the lights went out."},
-  {t:"Degrees of Comparison",k:"Grammar",r:"Membandingkan dua benda atau lebih.",s:"as + adj + as · adj-er than / more adj than · the adj-est / the most adj.",c:"An elephant is heavier than a horse. The cheetah is the fastest land animal."},
-  {t:"Opinions, Suggestions & Agreement",k:"Ungkapan",r:"Meminta dan memberi pendapat, saran, serta menyatakan setuju atau tidak setuju.",s:"What do you think about …? I think … · Why don't we …? You should … · I agree. / I'm afraid I disagree.",c:"What do you think about online learning? I think it is useful, but I prefer studying in class."}
- ],
- sma:[
-  {t:"Report Text",k:"Teks",r:"Menyajikan informasi umum dan ilmiah tentang suatu golongan benda atau fenomena.",s:"Struktur: General classification → Description · Bahasa: simple present, istilah ilmiah, subjek umum.",c:"Komodo dragons are the largest living lizards in the world. They live on several islands in East Nusa Tenggara."},
-  {t:"Explanation Text",k:"Teks",r:"Menjelaskan bagaimana atau mengapa suatu fenomena terjadi.",s:"Struktur: General statement → Sequence of explanation → Closing · Bahasa: passive voice, sebab-akibat (because, as a result).",c:"When the sun heats the sea, water evaporates. The vapour rises, cools, and condenses into clouds. As a result, rain falls."},
-  {t:"Analytical Exposition",k:"Teks",r:"Meyakinkan pembaca bahwa suatu pendapat penting atau benar.",s:"Struktur: Thesis → Arguments → Reiteration · Bahasa: simple present, firstly, moreover, therefore.",c:"Reading every day is essential for students. Firstly, it builds vocabulary…"},
-  {t:"Hortatory Exposition",k:"Teks",r:"Mengajak atau mendorong pembaca untuk melakukan sesuatu.",s:"Struktur: Thesis → Arguments → Recommendation · Bahasa: should, must, ought to, it is important to.",c:"Schools should ban single-use plastic. … Therefore, the government should support refill stations in every school."},
-  {t:"Discussion Text",k:"Teks",r:"Menyajikan isu dari dua sudut pandang sebelum menyimpulkan.",s:"Struktur: Issue → Arguments for → Arguments against → Conclusion · Bahasa: however, on the other hand, whereas.",c:"Some people believe homework helps students learn. On the other hand, others argue that it causes stress."},
-  {t:"News Item",k:"Teks",r:"Memberitakan peristiwa yang layak diketahui publik.",s:"Struktur: Newsworthy event → Background events → Sources · Bahasa: simple past, passive voice, kalimat tidak langsung.",c:"Hundreds of volunteers joined a beach clean-up on Saturday. Organisers said two tonnes of plastic were collected."},
-  {t:"Application Letter & CV",k:"Teks",r:"Surat lamaran kerja atau magang (penting untuk SMK dan Fase F).",s:"Bagian: alamat pengirim, tanggal, penerima, salam, isi (posisi, kualifikasi, alasan), penutup · Bahasa formal.",c:"Dear Sir or Madam, I am writing to apply for the position of hotel receptionist advertised on your website…"},
-  {t:"Passive Voice",k:"Grammar",r:"Menekankan objek atau hasil, bukan pelaku.",s:"S + be + V3 (+ by …) · is/are + V3 · was/were + V3 · will be + V3 · has been + V3.",c:"The bridge was built in 2019. English is spoken in many countries."},
-  {t:"Conditional Sentences",k:"Grammar",r:"Pengandaian nyata, tidak nyata saat ini, dan tidak nyata di masa lalu.",s:"Type 1: If + present, will + V1 · Type 2: If + past, would + V1 · Type 3: If + had V3, would have V3.",c:"If it rains, we will stay home. If I were you, I would apologise. If she had studied, she would have passed."},
-  {t:"Reported Speech",k:"Grammar",r:"Melaporkan ucapan orang lain dengan perubahan tenses dan kata ganti.",s:"said (that) … · asked if/whether … · told someone to … · present → past, will → would.",c:"“I am tired,” she said. → She said that she was tired."}
- ],
- lanjut:[
-  {t:"Argumentative Essay",k:"Teks",r:"Esai lima paragraf yang membela satu posisi dengan alasan dan bukti.",s:"Introduction (hook + thesis) → 3 body paragraphs (topic sentence, evidence, explanation) → Conclusion.",c:"Although online courses are convenient, face-to-face learning remains more effective for most students."},
-  {t:"Academic Register",k:"Kosakata",r:"Gaya formal: tanpa singkatan, kata kerja lebih tepat, nominalisasi.",s:"get → obtain · show → demonstrate · a lot of → a considerable number of · don't → do not.",c:"The results demonstrate a considerable improvement in students' performance."},
-  {t:"Hedging & Stance",k:"Grammar",r:"Menyampaikan klaim secara hati-hati supaya argumen terdengar akademik dan jujur.",s:"may, might, could · appears to, tends to · it is likely that · arguably, to some extent.",c:"It appears that social media may influence young people's sleep patterns."},
-  {t:"Cohesion & Linking Devices",k:"Grammar",r:"Menghubungkan gagasan antarkalimat dan antarparagraf.",s:"Tambahan: furthermore, moreover · Kontras: nevertheless, whereas · Akibat: consequently, thus.",c:"Fuel prices rose sharply. Consequently, more people started using public transport."},
-  {t:"Paraphrasing & Citing",k:"Teks",r:"Menulis ulang gagasan sumber dengan kata dan struktur sendiri, lalu mencantumkan sumbernya.",s:"Ganti kata (sinonim) + ubah struktur kalimat + cantumkan (Author, year).",c:"Original: Exercise improves memory. → Paraphrase: Physical activity can enhance a person's ability to remember (Smith, 2020)."},
-  {t:"Academic Presentation",k:"Ungkapan",r:"Membuka, mengarahkan, dan menutup presentasi dengan signposting yang jelas.",s:"Today I'd like to talk about … · Moving on to … · Let's look at the data. · To sum up, …",c:"Moving on to my second point, let's look at how cities can reduce heat."},
-  {t:"Critical Reading",k:"Teks",r:"Membedakan fakta dan opini, menemukan tujuan penulis, menarik kesimpulan, dan mengenali bias.",s:"Tanya: Apa klaimnya? Apa buktinya? Siapa penulisnya? Apa yang tidak disebutkan?",c:"“Studies show…” Which studies? How many people? Who funded them?"},
-  {t:"Inversion & Mixed Conditionals",k:"Grammar",r:"Struktur lanjutan untuk penekanan dan pengandaian campuran.",s:"Not only … but also (inversi) · Had I known, … · If + had V3, would + V1 now.",c:"Not only does exercise improve health, but it also reduces stress. If I had studied medicine, I would be a doctor now."},
-  {t:"TOEFL ITP & IELTS",k:"Tes",r:"Gambaran tes kemampuan bahasa Inggris yang sering diminta kampus dan beasiswa.",s:"TOEFL ITP: Listening, Structure & Written Expression, Reading · IELTS: Listening, Reading, Writing, Speaking.",c:"Strategi: kenali format soal, latih manajemen waktu, dan perbanyak latihan soal asli."}
- ]
-};
+let lv = store.get("el-lv","sma"); if (!LV[lv]) lv = "sma";
+let kat = "Semua", sk = "reading", mdLv = lv, mdJn = "Semua", cur = 0, t0 = null;
+let read = store.get("el-read", {});
+let board = store.get("el-board", []);
 
-/* ========== KUIS ========== */
-const KUIS = {
- sd:{
-  reading:{teks:"My name is Dodi. I am ten years old. I have a cat. Its name is Mimi. Mimi is white and small. She likes milk and fish. Every morning, I give her milk before I go to school.",
-   soal:[{q:"How old is Dodi?",o:["Eight","Nine","Ten","Eleven"],a:2},{q:"What colour is Mimi?",o:["Black","White","Brown","Grey"],a:1},{q:"What does Mimi like?",o:["Rice and eggs","Milk and fish","Bread","Vegetables"],a:1},{q:"When does Dodi give Mimi milk?",o:["At night","After school","Every morning","On Sunday"],a:2}]},
-  listening:{teks:"Good morning, class. Please open your English book to page twelve. Look at the picture. There are three apples and two bananas on the table.",
-   soal:[{q:"Which page do the students open?",o:["Two","Twelve","Twenty","Ten"],a:1},{q:"How many apples are there?",o:["Two","Three","Four","Five"],a:1},{q:"Where are the fruits?",o:["In the bag","On the table","Under the chair","In the box"],a:1}]},
-  writing:{prompt:"Write 3–5 sentences about yourself: your name, your age, your favourite food, and your hobby.",min:20,
-   cek:[["Menyebut nama (My name is …)",/my name is|i am [a-z]+\b/i],["Menyebut umur (… years old)",/years old/i],["Menyebut kesukaan (I like …)",/\bi like\b|\bmy favourite|\bmy favorite/i],["Kalimat diawali huruf kapital dan diakhiri titik",t=>/^[A-Z]/.test(t.trim())&&/[.!?]\s*$/.test(t)]],
-   rubrik:["Isi lengkap: nama, umur, makanan favorit, hobi","Kosakata tepat","Huruf kapital dan tanda titik benar"]},
-  speaking:{baca:["Good morning, teacher.","My name is Rina.","I like apples and bananas."],bebas:"Perkenalkan dirimu selama 30 detik: nama, umur, kelas, dan hobi.",
-   rubrik:["Pelafalan jelas","Kalimat lengkap","Percaya diri dan lancar"]}
- },
- smp:{
-  reading:{teks:"Lake Toba is a large lake in North Sumatra. It was formed by a huge volcanic eruption about 74,000 years ago. The lake is about 100 kilometres long. In the middle of the lake, there is an island called Samosir. Many tourists come to enjoy the cool air, swim, and learn about Batak culture.",
-   soal:[{q:"What type of text is this?",o:["Recount","Descriptive","Procedure","Narrative"],a:1,e:"Teks ini menggambarkan satu tempat secara khusus, jadi termasuk descriptive."},{q:"What is Samosir?",o:["A mountain","A city","An island","A river"],a:2},{q:"How was the lake formed?",o:["By people","By a volcanic eruption","By an earthquake","By heavy rain"],a:1},{q:"The word “huge” is closest in meaning to …",o:["very small","very big","very old","very cold"],a:1}]},
-  listening:{teks:"Last Sunday, my family and I went to the beach. We left home at six in the morning. When we arrived, the sun was rising. We swam, played volleyball, and ate grilled fish for lunch. We went home in the afternoon because it started to rain.",
-   soal:[{q:"When did they go to the beach?",o:["Last Saturday","Last Sunday","Yesterday","Last month"],a:1},{q:"What did they eat for lunch?",o:["Fried chicken","Grilled fish","Noodles","Fried rice"],a:1},{q:"Why did they go home?",o:["They were tired","It started to rain","It was dark","They were hungry"],a:1}]},
-  writing:{prompt:"Write a recount text (60–100 words) about your most memorable holiday. Use the past tense and time connectives.",min:60,
-   cek:[["Ada orientation (kapan, di mana, dengan siapa)",/\b(last|yesterday|ago|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/i],["Memakai minimal 2 kata penghubung waktu",t=>(t.match(/\b(first|then|after that|next|later|finally|in the end)\b/gi)||[]).length>=2],["Memakai kata kerja bentuk lampau",/\b(went|was|were|had|saw|ate|visited|played|stayed|bought|took|came|\w+ed)\b/i],["Ada reorientation (perasaan atau penutup)",/\b(happy|tired|fun|enjoy(ed)?|unforgettable|great|best)\b/i]],
-   rubrik:["Struktur recount lengkap","Simple past tepat","Kata penghubung waktu","Ejaan dan tanda baca"]},
-  speaking:{baca:["What do you think about online learning?","I think it is useful, but I prefer studying in class.","Why don't we practise English together after school?"],bebas:"Deskripsikan sahabatmu selama satu menit: penampilan, sifat, dan hobinya.",
-   rubrik:["Pelafalan dan intonasi","Kosakata deskriptif","Tata bahasa (simple present)","Kelancaran"]}
- },
- sma:{
-  reading:{teks:"Reading every day is essential for students. Firstly, regular reading builds a richer vocabulary, because students meet new words in meaningful contexts. Secondly, it enhances writing skills, as readers unconsciously learn how good sentences and paragraphs are organised. Moreover, reading helps students understand different cultures and points of view. Therefore, schools and families should encourage students to make reading a daily habit.",
-   soal:[{q:"What is the main purpose of the text?",o:["To entertain readers with a story","To persuade readers that daily reading is important","To describe a school library","To report a recent event"],a:1},{q:"What is the writer's second argument?",o:["Reading is cheap","Reading improves writing skills","Reading takes a lot of time","Reading is better than watching TV"],a:1},{q:"The word “enhances” is closest in meaning to …",o:["reduces","improves","ignores","finishes"],a:1},{q:"The last sentence of the text functions as the …",o:["orientation","reiteration","complication","identification"],a:1,e:"Kalimat penutup yang menegaskan kembali pendapat penulis disebut reiteration."}]},
-  listening:{teks:"Hundreds of volunteers joined a beach clean-up event in Bali on Saturday. The organisers said more than two tonnes of plastic waste were collected in three hours. The event was held to celebrate World Environment Day. Local officials hope similar activities will be organised every month.",
-   soal:[{q:"Where did the event take place?",o:["Lombok","Bali","Java","Sumatra"],a:1},{q:"How much plastic waste was collected?",o:["Two kilograms","Twenty kilograms","More than two tonnes","Three tonnes"],a:2},{q:"Why was the event held?",o:["To celebrate World Environment Day","To welcome tourists","To build a new beach","To start a competition"],a:0},{q:"What do local officials hope?",o:["The beach will be closed","Similar activities will be held every month","Tourists will stop coming","The volunteers will be paid"],a:1}],catatan:"Berita ini contoh latihan, bukan peristiwa nyata."},
-  writing:{prompt:"Write a hortatory exposition (120–180 words): “Should students be allowed to use AI tools for homework?” Give a thesis, at least two arguments, and a recommendation.",min:120,
-   cek:[["Ada thesis (pendapat utama)",/\b(i believe|in my opinion|i think|should|must)\b/i],["Memakai kata penghubung argumen",t=>(t.match(/\b(firstly|first|secondly|second|furthermore|moreover|in addition|besides|however)\b/gi)||[]).length>=2],["Ada recommendation (should/must/therefore)",/\b(therefore|thus|so)\b[\s\S]*\b(should|must|need to)\b|\b(should|must)\b[\s\S]*\b(should|must)\b/i],["Terdiri dari minimal 3 paragraf",t=>t.trim().split(/\n\s*\n/).filter(p=>p.trim()).length>=3]],
-   rubrik:["Struktur thesis–arguments–recommendation","Argumen logis dan didukung alasan","Kata penghubung dan modal tepat","Tata bahasa dan ejaan"]},
-  speaking:{baca:["Plastic waste has become a serious problem in many coastal areas.","If students read more, they would improve their vocabulary.","The new library was opened by the principal last week."],bebas:"Sampaikan pendapat selama 1–2 menit: “Should school uniforms be required?” Beri minimal dua alasan.",
-   rubrik:["Pendapat jelas dan beralasan","Pelafalan dan intonasi","Tata bahasa beragam (passive, conditional)","Kelancaran dan kontak mata"]}
- },
- lanjut:{
-  reading:{teks:"Remote work has expanded rapidly over the past decade. Several studies suggest that employees who work from home may be more productive, largely because they spend less time commuting. However, other research indicates that remote workers can feel isolated, which might reduce collaboration and creativity in the long term. It therefore appears that the effectiveness of remote work depends on the type of task and the support that organisations provide. A hybrid model, combining office and home work, is arguably the most balanced solution.",
-   soal:[{q:"What is the writer's overall stance?",o:["Strongly in favour of remote work","Cautious and balanced","Completely against remote work","Not interested in the topic"],a:1},{q:"Which phrase is NOT an example of hedging?",o:["may be more productive","it appears that","arguably","has expanded rapidly"],a:3,e:"“Has expanded rapidly” adalah pernyataan fakta, bukan kalimat yang dilunakkan."},{q:"According to the text, why might remote workers be more productive?",o:["They earn more money","They spend less time commuting","They work longer hours","They have better equipment"],a:1},{q:"The word “isolated” is closest in meaning to …",o:["alone and disconnected","busy and stressed","rich and successful","tired and sleepy"],a:0}]},
-  listening:{teks:"Good afternoon, everyone. Today I'd like to talk about urban heat islands. Cities are often several degrees warmer than the surrounding countryside. This happens mainly because concrete and asphalt absorb heat during the day and release it at night. There are three main solutions: planting more trees, using reflective roofing materials, and creating more green spaces. To sum up, careful urban planning can make cities cooler and healthier.",
-   soal:[{q:"What is the topic of the lecture?",o:["Air pollution","Urban heat islands","Traffic jams","Rural farming"],a:1},{q:"What is the main cause mentioned?",o:["Cars and buses","Concrete and asphalt absorbing heat","Factories","Too many people"],a:1},{q:"How many solutions does the speaker mention?",o:["Two","Three","Four","Five"],a:1},{q:"Which phrase signals the conclusion?",o:["Good afternoon","Today I'd like to talk about","There are three main solutions","To sum up"],a:3}]},
-  writing:{prompt:"Some people believe universities should focus on job skills, while others think academic knowledge is more important. Discuss both views and give your own opinion (at least 250 words).",min:250,
-   cek:[["Minimal 4 paragraf",t=>t.trim().split(/\n\s*\n/).filter(p=>p.trim()).length>=4],["Memakai minimal 3 linking devices",t=>(t.match(/\b(furthermore|moreover|however|nevertheless|consequently|therefore|whereas|on the other hand|in contrast|in conclusion)\b/gi)||[]).length>=3],["Memakai hedging",/\b(may|might|could|appears? to|tends? to|likely|arguably|to some extent)\b/i],["Tanpa singkatan informal (don't, I'm, it's)",t=>!/\b\w+'(t|m|re|s|ll|ve|d)\b/i.test(t)]],
-   rubrik:["Task response: membahas dua pandangan dan memberi opini","Coherence & cohesion","Lexical resource (kosakata akademik)","Grammatical range & accuracy"]},
-  speaking:{baca:["It could be argued that technology has transformed the way we learn.","Not only does exercise improve health, but it also reduces stress.","Moving on to my next point, let's look at the data."],bebas:"Presentasikan topik akademik selama 2 menit: “The benefits and risks of artificial intelligence in education.” Pakai signposting.",
-   rubrik:["Fluency & coherence","Lexical resource","Grammatical range & accuracy","Pronunciation"]}
- }
-};
-
-/* ========== MEDIA BUATAN GURU (edit di sini) ========== */
-const MEDIA = [
- {judul:"Narrative Text: Legends",kategori:"Materi",ket:"Slide tentang struktur dan ciri kebahasaan teks naratif.",link:"https://www.canva.com/"},
- {judul:"Video: Malin Kundang Story",kategori:"Video",ket:"Cerita rakyat untuk latihan listening.",link:"https://www.youtube.com/"},
- {judul:"Quiz: Past Tense Check",kategori:"Kuis",ket:"10 soal simple past dan past continuous.",link:"https://quizizz.com/"},
- {judul:"LKPD Analytical Exposition",kategori:"LKPD",ket:"Lembar kerja kelompok menyusun thesis dan arguments.",link:"https://drive.google.com/"},
- {judul:"Wordwall: Vocabulary Match",kategori:"Game",ket:"Game mencocokkan kosakata dengan artinya.",link:"https://wordwall.net/"}
-];
-const WARNA = {Materi:"#2448d8",Video:"#e0412b",Kuis:"#8a3ffc",LKPD:"#0f8a6a",Game:"#d97706"};
-
-/* ========== STATE ========== */
-let lv = "sma", kat = "Semua", sk = "reading";
-try { const s = localStorage.getItem("el-lv"); if (LV[s]) lv = s; } catch(e) {}
-const SK = {reading:["Reading","Membaca teks"],listening:["Listening","Menyimak audio"],writing:["Writing","Menulis teks"],speaking:["Speaking","Berbicara"]};
-
+/* ---------- level + stats ---------- */
 function drawPick(){
  $("pick").innerHTML = Object.entries(LV).map(([k,v]) => `<button type="button" data-lv="${k}" aria-pressed="${k===lv}"><b>${v.nama}</b><span>${v.sub} · ${v.cefr}</span></button>`).join("");
+ const nT = Object.values(MATERI).reduce((a,l) => a + l.length, 0);
+ $("stats").innerHTML = `<div><b>${nT}</b>topik materi</div><div><b>${Object.keys(KUIS).length*40}</b>soal latihan</div><div><b>${MEDIA.length + MEDIA_GURU.length}</b>media belajar</div>`;
 }
+
+/* ---------- materi ---------- */
+const list = () => MATERI[lv];
 function drawMateri(){
- const L = LV[lv], list = MATERI[lv];
- $("mTitle").textContent = "Materi " + L.nama;
- $("mChip").textContent = L.sub + " · " + L.cefr;
- $("mLead").textContent = L.lead;
- const kats = ["Semua", ...new Set(list.map(m => m.k))];
- if (!kats.includes(kat)) kat = "Semua";
+ const L = LV[lv], l = list();
+ $("mTitle").textContent = "Materi " + L.nama; $("mChip").textContent = L.sub + " · " + L.cefr; $("mLead").textContent = L.lead;
+ const done = l.filter(m => read[lv + ":" + m.t]).length;
+ $("progTxt").textContent = `${done} dari ${l.length} materi sudah dibaca`; $("progBar").style.width = (done / l.length * 100) + "%";
+ const kats = ["Semua", ...new Set(l.map(m => m.k))]; if (!kats.includes(kat)) kat = "Semua";
  $("mCats").innerHTML = kats.map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${k===kat}">${esc(k)}</button>`).join("");
- $("topics").innerHTML = list.filter(m => kat==="Semua" || m.k===kat).map(m => `
-  <details class="topic"><summary><div><h3>${esc(m.t)}</h3><small>${esc(m.k)}</small></div></summary>
-   <p>${esc(m.r)}</p><div class="pola"><b>Pola / struktur</b>${esc(m.s)}</div><blockquote>${esc(m.c)}</blockquote></details>`).join("");
+ $("topics").innerHTML = l.map((m,i) => [m,i]).filter(([m]) => kat==="Semua" || m.k===kat).map(([m,i]) => {
+  const d = read[lv + ":" + m.t];
+  return `<button type="button" class="tcard" data-i="${i}"><span class="top"><span>${esc(m.k)}</span>${d ? '<span class="done">✓ Sudah dibaca</span>' : ""}</span><h3>${esc(m.t)}</h3><p>${esc(m.ringkas)}</p><span class="go">Baca materi →</span></button>`;
+ }).join("");
 }
+function openReader(i){
+ const l = list(); cur = (i + l.length) % l.length; const m = l[cur];
+ $("rTitle").textContent = m.t; $("rSub").textContent = `${LV[lv].nama} · ${m.k} · Materi ${cur+1} dari ${l.length}`;
+ let h = `<h4><span>1</span>Apa itu?</h4><p>${esc(m.intro)}</p>`;
+ if (m.kapan?.length) h += `<h4><span>2</span>Kapan dipakai?</h4><ul>${m.kapan.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+ if (m.pola?.length) h += `<h4><span>3</span>Pola dan struktur</h4><div class="scroll"><table class="ptab"><thead><tr><th>Bagian</th><th>Pola</th><th>Contoh</th></tr></thead><tbody>${m.pola.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join("")}</tbody></table></div>`;
+ if (m.contoh?.length) h += `<h4><span>4</span>Contoh kalimat</h4><p class="note">Tekan 🔊 untuk mendengar pelafalannya.</p><div class="exs">${m.contoh.map((c,j) => `<div class="ex"><button type="button" data-say="${j}" aria-label="Dengarkan contoh">🔊</button><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></div>`).join("")}</div>`;
+ if (m.teks) h += `<h4><span>5</span>${esc(m.teks.judul)}</h4><div class="full">${m.teks.isi.map(([a,b]) => `${a ? `<span class="lbl">${esc(a)}</span>` : ""}<p>${esc(b)}</p>`).join("")}</div>`;
+ if (m.salah?.length) h += `<h4><span>!</span>Kesalahan yang sering terjadi</h4><div class="wrong">${m.salah.map(s => `<div><s>${esc(s[0])}</s> → <b>${esc(s[1])}</b>${s[2] ? `<br><span class="note">${esc(s[2])}</span>` : ""}</div>`).join("")}</div>`;
+ if (m.tips?.length) h += `<h4><span>★</span>Tips belajar</h4><ul>${m.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+ if (m.ingat) h += `<div class="remember">Ingat! ${esc(m.ingat)}</div>`;
+ $("rBody").innerHTML = h; $("rBody").scrollTop = 0;
+ $("rDone").textContent = read[lv + ":" + m.t] ? "✓ Sudah dibaca" : "✓ Tandai sudah dibaca";
+ const d = $("reader"); if (!d.open) d.showModal(); d.querySelector(".rhead").scrollIntoView({block:"start"});
+}
+
+/* ---------- suara ---------- */
+function speak(text, rate){
+ try { const ss = window.speechSynthesis; if (!ss) throw 0; ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate || .9; const v = ss.getVoices().find(v => /^en(-|_)/i.test(v.lang)); if (v) u.voice = v; ss.speak(u); return true; } catch(e) { return false; }
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const norm = t => String(t).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+function sim(target, heard){ const a = norm(target).split(" "), h = norm(heard).split(" ").filter(Boolean); if (!a.length) return 0; const pool = [...h]; let hit = 0; a.forEach(w => { const i = pool.indexOf(w); if (i > -1) { hit++; pool.splice(i,1); } }); return Math.round(hit / Math.max(a.length, h.length) * 100); }
+
+/* ---------- kuis ---------- */
+let spk = [];
 function drawSkills(){
  $("kChip").textContent = LV[lv].nama + " · " + LV[lv].cefr;
  $("skills").innerHTML = Object.entries(SK).map(([k,[a,b]]) => `<button type="button" data-sk="${k}" aria-pressed="${k===sk}"><b>${a}</b><span>${b}</span></button>`).join("");
  drawQuiz();
 }
+const mcq = (s, id) => `<fieldset class="q" id="q${id}"><legend>${id+1}. ${esc(s.q)}</legend>${s.o.map((o,j) => `<label><input type="radio" name="r${id}" value="${j}">${esc(o)}</label>`).join("")}<div class="fb" id="fb${id}"></div></fieldset>`;
+const typed = (s, id) => `<fieldset class="q" id="q${id}"><legend>${id+1}. <span class="tag2">${s.tipe==="susun" ? "Susun kalimat" : "Isian"}</span>${esc(s.q)}</legend><input type="text" id="w${id}" autocomplete="off" aria-label="Jawaban soal ${id+1}" placeholder="${s.tipe==="susun" ? "Tulis kalimat lengkap" : "Tulis jawabanmu"}"><div class="fb" id="fb${id}"></div></fieldset>`;
+const submitRow = `<div class="row"><button class="btn" type="button" id="cek">Selesai & hitung skor</button><button class="btn alt" type="button" id="ulang">Ulangi dari awal</button></div><div id="hasilSkor"></div>`;
 
-/* ---- pilihan ganda (reading & listening) ---- */
-function mcq(soal){
- return soal.map((s,i) => `<fieldset class="q" id="q${i}"><legend>${i+1}. ${esc(s.q)}</legend>${s.o.map((o,j) => `<label><input type="radio" name="r${i}" value="${j}">${esc(o)}</label>`).join("")}<div class="fb" id="fb${i}"></div></fieldset>`).join("") +
-  `<div class="row"><button class="btn" type="button" id="cekMcq">Periksa jawaban</button><button class="btn alt" type="button" id="ulang">Ulangi</button><span class="score" id="skor"></span></div>`;
+function drawQuiz(){
+ const Q = KUIS[lv][sk], box = $("qbox"); t0 = null; spk = [];
+ let h = `<h3>${SK[sk][0]} · ${esc(LV[lv].nama)}</h3>`, n = 0;
+ if (sk === "reading" || sk === "listening") {
+  h += `<p class="hint">${sk==="reading" ? "Baca setiap teks, lalu jawab 5 pertanyaan di bawahnya." : "Putar audionya (boleh beberapa kali), lalu jawab 5 pertanyaan. Transkrip muncul setelah kamu menekan Selesai."}</p>`;
+  Q.forEach((p,pi) => {
+   h += `<div class="part"><h4>Bagian ${pi+1}: ${esc(p.judul)}</h4>`;
+   if (sk === "reading") h += `<div class="passage">${esc(p.teks)}</div>`;
+   else h += `<div class="row"><button class="btn" type="button" data-play="${pi}">▶ Putar audio</button><button class="btn alt" type="button" data-slow="${pi}">Putar pelan</button><button class="btn alt" type="button" data-stop>Berhenti</button></div>${p.catatan ? `<p class="note">${esc(p.catatan)}</p>` : ""}<div class="passage trans" hidden><b>Transkrip:</b> ${esc(p.teks)}</div>`;
+   h += p.soal.map(s => mcq(s, n++)).join("") + `</div>`;
+  });
+  h += `<p class="note" id="noaudio" hidden>Audio tidak bisa diputar di browser ini. Minta guru atau teman membacakan teksnya, atau tekan Selesai untuk melihat transkrip.</p>`;
+ } else if (sk === "writing") {
+  h += `<p class="hint">Kerjakan 10 soal. Untuk soal isian dan susun kalimat, ketik jawabanmu. Huruf besar-kecil dan tanda baca tidak memengaruhi nilai.</p><div class="part">`;
+  h += Q.soal.map((s,i) => s.tipe === "pg" ? mcq(s,i) : typed(s,i)).join("") + `</div>`;
+ } else {
+  h += `<p class="hint">Dengarkan contoh, lalu tekan 🎤 Rekam dan ucapkan kalimatnya. Kamu boleh mengulang; nilai terbaik setiap kalimat yang dipakai. Fitur rekam paling baik di Google Chrome.</p>`;
+  if (!SR) h += `<p class="note" style="color:var(--bad)">Browser ini belum mendukung pengenalan suara, jadi skor speaking tidak bisa dihitung otomatis. Buka di Google Chrome, atau latihan bersama guru.</p>`;
+  h += `<div class="part">${Q.baca.map((s,i) => `<div class="sayitem"><q>${i+1}. ${esc(s)}</q><div class="row"><button class="btn alt" type="button" data-contoh="${i}">▶ Contoh</button><button class="btn" type="button" data-rekam="${i}">🎤 Rekam</button></div><div class="meter"><i id="m${i}"></i></div><div class="heard" id="h${i}"></div></div>`).join("")}</div>`;
+ }
+ h += submitRow;
+ if (sk === "writing") { const T = Q.tugas; h += `<div class="part"><h4>Bonus: tugas menulis bebas</h4><p class="hint"><b>Tugas:</b> ${esc(T.prompt)}</p><label for="tulis" class="note">Pisahkan paragraf dengan baris kosong.</label><textarea id="tulis" spellcheck="true" placeholder="Start writing here..."></textarea><span class="note" id="wc">0 kata · target minimal ${T.min}</span><div class="row"><button class="btn" type="button" id="cekTulis">Periksa tulisan</button><button class="btn alt" type="button" id="salinTulis">Salin untuk dikirim ke guru</button><span class="note" id="salinInfo"></span></div><ul class="checks" id="hasilTulis"></ul><div><b>Rubrik penilaian guru</b><ol class="rub">${T.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div><p class="note">Tugas bebas dinilai guru dan tidak masuk ranking.</p></div>`; }
+ if (sk === "speaking") h += `<div class="part"><h4>Bonus: berbicara bebas</h4><p class="hint">${esc(Q.bebas)}</p><div><b>Rubrik penilaian guru</b><ol class="rub">${Q.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div><p class="note">Rekam dirimu dengan HP lalu kirim ke guru, atau tampil langsung di kelas.</p></div>`;
+ box.innerHTML = h;
 }
-function cekMcq(soal){
- let b = 0;
- soal.forEach((s,i) => {
-  const pilih = document.querySelector(`input[name=r${i}]:checked`), box = $("q"+i), fb = $("fb"+i);
-  const benar = pilih && +pilih.value === s.a; if (benar) b++;
-  box.className = "q " + (benar ? "ok" : "no");
-  fb.className = "fb " + (benar ? "ok" : "no");
-  fb.textContent = (benar ? "Benar. " : pilih ? "Belum tepat. Jawaban: " + s.o[s.a] + ". " : "Belum dijawab. Jawaban: " + s.o[s.a] + ". ") + (s.e || "");
- });
- $("skor").textContent = `Skor: ${Math.round(b/soal.length*100)} (${b}/${soal.length} benar)`;
- const tr = $("trans"); if (tr) tr.hidden = false;
-}
+const startT = () => { if (t0 == null) t0 = Date.now(); };
 
-/* ---- listening: suara dibacakan browser ---- */
-function speak(text, rate){
- try {
-  const ss = window.speechSynthesis; if (!ss) throw 0;
-  ss.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate;
-  const v = ss.getVoices().find(v => /^en(-|_)/i.test(v.lang)); if (v) u.voice = v;
-  ss.speak(u);
- } catch(e) { $("trans").hidden = false; $("noaudio").hidden = false; }
-}
-
-/* ---- writing ---- */
-const words = t => (t.trim().match(/[A-Za-z'’-]+/g) || []).length;
-
-/* ---- speaking: pengenalan suara (Chrome/Edge) ---- */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const norm = t => t.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
-function sim(target, heard){
- const a = norm(target), h = norm(heard); if (!a.length) return 0;
- const pool = [...h]; let hit = 0;
- a.forEach(w => { const i = pool.indexOf(w); if (i > -1) { hit++; pool.splice(i,1); } });
- return Math.round(hit / Math.max(a.length, h.length) * 100);
+function score(){
+ const Q = KUIS[lv][sk]; let benar = 0, total = 0;
+ const mark = (i, ok, ans, e) => { const b = $("q"+i), f = $("fb"+i); b.className = "q " + (ok ? "ok" : "no"); f.className = "fb " + (ok ? "ok" : "no"); f.textContent = (ok ? "Benar. " : "Belum tepat. Jawaban: " + String(ans).replace(/[.!?]$/,"") + ". ") + (e || ""); };
+ if (sk === "reading" || sk === "listening") {
+  let n = 0; Q.forEach(p => p.soal.forEach(s => { const pk = document.querySelector(`input[name=r${n}]:checked`); const ok = pk && +pk.value === s.a; if (ok) benar++; total++; mark(n, ok, s.o[s.a], s.e); n++; }));
+  document.querySelectorAll(".trans").forEach(t => t.hidden = false);
+ } else if (sk === "writing") {
+  Q.soal.forEach((s,i) => { let ok, ans; if (s.tipe === "pg") { const pk = document.querySelector(`input[name=r${i}]:checked`); ok = pk && +pk.value === s.a; ans = s.o[s.a]; } else { const v = norm($("w"+i).value); ok = s.a.some(a => norm(a) === v); ans = s.a[0]; if (s.tipe === "susun") ans = ans.charAt(0).toUpperCase() + ans.slice(1) + "."; } if (ok) benar++; total++; mark(i, ok, ans, s.e); });
+ } else {
+  if (!SR) { $("hasilSkor").innerHTML = `<p class="note">Skor speaking butuh pengenalan suara. Buka halaman ini di Google Chrome.</p>`; return; }
+  total = Q.baca.length; benar = Q.baca.reduce((a,_,i) => a + (spk[i] || 0), 0) / 100;
+ }
+ const s = Math.round(benar / total * 100), g = grade(s), dur = t0 ? Math.round((Date.now() - t0) / 1000) : null;
+ const nm = $("nm").value.trim(), kl = $("kl").value.trim();
+ let saved = "";
+ if (nm) { board.push({nm, kl, lv, sk, s, t: dur, d: Date.now()}); store.set("el-board", board); saved = "Skormu sudah masuk papan ranking."; drawBoard(); }
+ else saved = "Isi nama di atas supaya skormu masuk papan ranking.";
+ const stars = "★".repeat(g[5]) + "☆".repeat(5 - g[5]);
+ $("hasilSkor").innerHTML = `<div class="result"><div class="big">${s}<small>Predikat ${g[1]}</small></div><div><div class="stars" aria-label="${g[5]} dari 5 bintang">${stars}</div><h4>${g[2]}</h4><p>${g[3]} ${sk==="speaking" ? "" : `Benar ${Math.round(benar)} dari ${total} soal.`} Waktu: ${fmtT(dur)}. ${saved}</p><div class="row"><button class="btn" type="button" id="kirim">Salin skor untuk guru</button><a class="btn alt" href="#ranking" style="text-decoration:none;display:inline-flex;align-items:center">Lihat ranking</a><span class="note" id="kirimInfo" style="color:#fff"></span></div></div></div>`;
+ $("hasilSkor").dataset.txt = `English Learn – ${LV[lv].nama} – ${SK[sk][0]}\nNama: ${nm || "-"} (${kl || "-"})\nSkor: ${s} (${g[1]} – ${g[2]})\nWaktu: ${fmtT(dur)}\nTanggal: ${new Date().toLocaleString("id-ID")}`;
+ $("hasilSkor").scrollIntoView({block:"center"});
 }
 function listen(i, target){
  const out = $("h"+i), bar = $("m"+i);
- if (!SR) { out.textContent = "Browser ini belum mendukung pengenalan suara. Coba Google Chrome, atau minta teman/guru menilai pelafalanmu."; return; }
- try {
-  const r = new SR(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
-  out.textContent = "Mendengarkan… silakan bicara.";
-  r.onresult = e => { const t = e.results[0][0].transcript, s = sim(target, t); out.textContent = `Terdengar: “${t}” · Kecocokan ${s}%` + (s>=85?" — bagus sekali!":s>=60?" — hampir tepat, coba lagi.":" — ulangi pelan-pelan."); bar.style.width = s + "%"; };
+ if (!SR) { out.textContent = "Browser ini belum mendukung pengenalan suara. Coba Google Chrome."; return; }
+ try { const r = new SR(); r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1; out.textContent = "Mendengarkan… silakan bicara.";
+  r.onresult = e => { const t = e.results[0][0].transcript, s = sim(target, t); spk[i] = Math.max(spk[i] || 0, s); out.textContent = `Terdengar: “${t}” · Kecocokan ${s}% (terbaik ${spk[i]}%)` + (s >= 85 ? " — bagus sekali!" : s >= 60 ? " — hampir tepat, coba lagi." : " — ulangi pelan-pelan."); bar.style.width = spk[i] + "%"; };
   r.onerror = e => { out.textContent = e.error === "not-allowed" ? "Izin mikrofon ditolak. Izinkan mikrofon di pengaturan browser." : "Suara tidak tertangkap. Coba lagi."; };
-  r.start();
- } catch(e) { out.textContent = "Mikrofon tidak bisa dipakai di halaman ini."; }
+  r.start(); } catch(e) { out.textContent = "Mikrofon tidak bisa dipakai di halaman ini."; }
+}
+const copy = (t, el) => navigator.clipboard?.writeText(t).then(() => el.textContent = "Tersalin. Tempel di WhatsApp atau Google Classroom.", () => el.textContent = "Gagal menyalin.");
+const words = t => (t.trim().match(/[A-Za-z'’-]+/g) || []).length;
+
+/* ---------- ranking ---------- */
+function best(lvF, skF){
+ const m = new Map();
+ board.filter(r => (lvF==="all" || r.lv===lvF) && (skF==="all" || r.sk===skF)).forEach(r => {
+  const k = (r.nm + "|" + r.kl).toLowerCase() + (skF==="all" ? "|" + r.lv + r.sk : "");
+  const o = m.get(k); if (!o || r.s > o.s || (r.s === o.s && (r.t ?? 1e9) < (o.t ?? 1e9))) m.set(k, r);
+ });
+ return [...m.values()].sort((a,b) => b.s - a.s || (a.t ?? 1e9) - (b.t ?? 1e9));
+}
+function drawBoard(){
+ const fl = $("fLv").value || lv, fs = $("fSk").value || "reading";
+ const rows = best(fl, fs).slice(0, 20), me = $("nm").value.trim().toLowerCase();
+ $("lbBody").innerHTML = rows.length ? rows.map((r,i) => { const g = grade(r.s); return `<tr class="${r.nm.toLowerCase()===me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }).join("") : `<tr><td colspan="6" class="note">Belum ada skor. Kerjakan kuis dan isi nama supaya muncul di sini.</td></tr>`;
+ const mine = board.filter(r => r.nm.toLowerCase() === me && me), rep = {};
+ mine.forEach(r => { const k = r.lv + ":" + r.sk; rep[k] = Math.max(rep[k] ?? 0, r.s); });
+ const skL = Object.keys(SK).map(k => rep[lv + ":" + k]);
+ const done = skL.filter(v => v != null), avg = done.length ? Math.round(done.reduce((a,b) => a+b, 0) / done.length) : null;
+ const b = avg == null ? null : BADGE.find(x => avg >= x[0]);
+ $("myRep").innerHTML = !me ? `<p class="note">Isi nama di bagian kuis untuk melihat rapormu.</p>` :
+  `<div class="badge"><i>${b ? b[1] : "🎯"}</i><div><b>${b ? "Lencana " + b[2] : "Belum ada lencana"}</b><br><span class="note">${LV[lv].nama} · rata-rata ${avg ?? "–"} dari ${done.length}/4 keterampilan</span></div></div><div class="myrep">${Object.keys(SK).map((k,i) => `<div><b>${skL[i] ?? "–"}</b><span>${SK[k][0]} (terbaik)</span></div>`).join("")}</div>`;
+}
+function drawRub(){
+ $("rubTab").innerHTML = GRADE.map((g,i) => `<tr><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${i ? `${g[0]}–${GRADE[i-1][0]-1}` : "90–100"}</td><td><b>${g[2]}</b></td><td>${"★".repeat(g[5])}</td></tr>`).join("") + `<tr><td colspan="4" class="note">Lencana rapor dari rata-rata 4 keterampilan: 💎 Platinum 90+, 🥇 Gold 80+, 🥈 Silver 70+, 🥉 Bronze di bawah 70.</td></tr>`;
+}
+function drawFilters(){
+ $("fLv").innerHTML = Object.entries(LV).map(([k,v]) => `<option value="${k}" ${k===lv ? "selected" : ""}>${v.nama}</option>`).join("");
+ $("fSk").innerHTML = Object.entries(SK).map(([k,v]) => `<option value="${k}" ${k===sk ? "selected" : ""}>${v[0]}</option>`).join("");
 }
 
-function drawQuiz(){
- const Q = KUIS[lv][sk], box = $("qbox");
- if (sk === "reading") {
-  box.innerHTML = `<h3>Reading · ${esc(LV[lv].nama)}</h3><p class="hint">Baca teks berikut, lalu jawab pertanyaannya.</p><div class="passage">${esc(Q.teks)}</div>${mcq(Q.soal)}`;
- } else if (sk === "listening") {
-  box.innerHTML = `<h3>Listening · ${esc(LV[lv].nama)}</h3><p class="hint">Dengarkan audionya (boleh diputar beberapa kali), lalu jawab pertanyaannya. Teks akan muncul setelah kamu memeriksa jawaban.</p>
-   <div class="row"><button class="btn" type="button" id="play">▶ Putar audio</button><button class="btn alt" type="button" id="slow">Putar pelan</button><button class="btn alt" type="button" id="stop">Berhenti</button></div>
-   <p class="note" id="noaudio" hidden>Audio tidak bisa diputar di browser ini, jadi teksnya ditampilkan untuk dibacakan guru atau teman.</p>
-   <div class="passage" id="trans" hidden><b>Transkrip:</b> ${esc(Q.teks)}</div>${Q.catatan ? `<p class="note">${esc(Q.catatan)}</p>` : ""}${mcq(Q.soal)}`;
- } else if (sk === "writing") {
-  box.innerHTML = `<h3>Writing · ${esc(LV[lv].nama)}</h3><p class="hint"><b>Tugas:</b> ${esc(Q.prompt)}</p>
-   <label for="tulis" class="note">Tulis jawabanmu di sini. Pisahkan paragraf dengan baris kosong.</label><textarea id="tulis" spellcheck="true" placeholder="Start writing here..."></textarea>
-   <div class="row"><span class="note" id="wc">0 kata · target minimal ${Q.min}</span></div>
-   <div class="row"><button class="btn" type="button" id="cekTulis">Periksa tulisan</button><button class="btn alt" type="button" id="salin">Salin untuk dikirim ke guru</button><span class="note" id="salinInfo"></span></div>
-   <ul class="checks" id="hasil"></ul>
-   <div><b>Rubrik penilaian guru</b><ol class="rub">${Q.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
-   <p class="note">Pemeriksaan otomatis hanya mengecek ciri-ciri dasar, bukan menilai isi dan tata bahasa secara lengkap.</p>`;
- } else {
-  box.innerHTML = `<h3>Speaking · ${esc(LV[lv].nama)}</h3><p class="hint">Bagian 1: dengarkan contohnya, lalu tekan Rekam dan ucapkan kalimatnya. Browser akan mencocokkan ucapanmu (paling baik di Google Chrome).</p>
-   <div class="say">${Q.baca.map((s,i) => `<div class="sayitem"><q>${esc(s)}</q><div class="row"><button class="btn alt" type="button" data-contoh="${i}">▶ Contoh</button><button class="btn" type="button" data-rekam="${i}">🎤 Rekam</button></div><div class="meter"><i id="m${i}"></i></div><div class="heard" id="h${i}"></div></div>`).join("")}</div>
-   <div><b>Bagian 2: berbicara bebas</b><p class="hint" style="margin-top:4px">${esc(Q.bebas)}</p></div>
-   <div><b>Rubrik penilaian guru</b><ol class="rub">${Q.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
-   <p class="note">Untuk bagian 2, rekam dirimu dengan HP lalu kirim ke guru, atau tampil langsung di kelas.</p>`;
- }
+/* ---------- media ---------- */
+const JW = {"Buku resmi":"#2448d8","Video & game":"#e0412b","Latihan":"#8a3ffc","Listening":"#0f8a6a","Writing":"#d97706","Bacaan":"#c2185b","Kamus":"#4b5075","Tes":"#0b5d63","Buatan guru":"#ff6b4a"};
+function drawMedia(){
+ const all = [...MEDIA_GURU, ...MEDIA];
+ $("mdLv").innerHTML = [["all","Semua jenjang"], ...Object.entries(LV).map(([k,v]) => [k, v.nama])].map(([k,n]) => `<button type="button" data-ml="${k}" aria-pressed="${k===mdLv}">${esc(n)}</button>`).join("");
+ const jn = ["Semua", ...new Set(all.map(m => m.jenis))];
+ $("mdJn").innerHTML = jn.map(k => `<button type="button" data-mj="${esc(k)}" aria-pressed="${k===mdJn}">${esc(k)}</button>`).join("");
+ const rows = all.filter(m => (mdLv==="all" || m.j.includes(mdLv)) && (mdJn==="Semua" || m.jenis===mdJn));
+ $("mgrid").innerHTML = rows.length ? rows.map(m => `<article class="card"><div class="meta"><span class="tag" style="background:${JW[m.jenis] || "#4b5075"}">${esc(m.jenis)}</span>${m.j.map(x => `<span class="tag" style="background:#6b7099">${esc(LV[x]?.nama || x)}</span>`).join("")}</div><h3>${esc(m.judul)}</h3><p>${esc(m.ket)}</p><small>Sumber: ${esc(m.sumber)}</small><a class="open" href="${esc(m.link)}" target="_blank" rel="noopener">Buka ↗</a></article>`).join("") : `<p class="note">Tidak ada media untuk filter ini.</p>`;
 }
 
-/* ---- events ---- */
-$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lv = b.dataset.lv; kat = "Semua"; try { localStorage.setItem("el-lv", lv); } catch(x) {} drawPick(); drawMateri(); drawSkills(); document.getElementById("materi").scrollIntoView(); });
+/* ---------- events ---------- */
+function setLv(k){ lv = k; mdLv = k; kat = "Semua"; store.set("el-lv", k); drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawMedia(); }
+$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setLv(b.dataset.lv); $("materi").scrollIntoView(); });
 $("mCats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kat = b.dataset.k; drawMateri(); });
-$("skills").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sk = b.dataset.sk; try { speechSynthesis.cancel(); } catch(x) {} drawSkills(); });
+$("topics").addEventListener("click", e => { const b = e.target.closest(".tcard"); if (b) openReader(+b.dataset.i); });
+$("rClose").addEventListener("click", () => { $("reader").close(); try { speechSynthesis.cancel(); } catch(x) {} });
+$("rPrev").addEventListener("click", () => openReader(cur - 1));
+$("rNext").addEventListener("click", () => openReader(cur + 1));
+$("rDone").addEventListener("click", () => { const k = lv + ":" + list()[cur].t; read[k] = 1; store.set("el-read", read); $("rDone").textContent = "✓ Sudah dibaca"; drawMateri(); });
+$("rBody").addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(list()[cur].contoh[+b.dataset.say][0], .85); });
+$("reader").addEventListener("click", e => { if (e.target === $("reader")) $("reader").close(); });
+$("skills").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sk = b.dataset.sk; try { speechSynthesis.cancel(); } catch(x) {} drawSkills(); $("fSk").value = sk; drawBoard(); });
+$("qbox").addEventListener("change", startT);
+$("qbox").addEventListener("input", e => { startT(); if (e.target.id === "tulis") $("wc").textContent = `${words(e.target.value)} kata · target minimal ${KUIS[lv].writing.tugas.min}`; });
 $("qbox").addEventListener("click", e => {
- const Q = KUIS[lv][sk], b = e.target.closest("button"); if (!b) return;
- if (b.id === "cekMcq") cekMcq(Q.soal);
- if (b.id === "ulang") drawQuiz();
- if (b.id === "play") speak(Q.teks, .9);
- if (b.id === "slow") speak(Q.teks, .65);
- if (b.id === "stop") { try { speechSynthesis.cancel(); } catch(x) {} }
+ const b = e.target.closest("button"); if (!b) return; const Q = KUIS[lv][sk];
+ if (b.id === "cek") score();
+ if (b.id === "ulang") { drawQuiz(); $("kuis").scrollIntoView(); }
+ if (b.dataset.play) { startT(); if (!speak(Q[+b.dataset.play].teks, .9)) $("noaudio").hidden = false; }
+ if (b.dataset.slow) { startT(); if (!speak(Q[+b.dataset.slow].teks, .65)) $("noaudio").hidden = false; }
+ if (b.hasAttribute("data-stop")) { try { speechSynthesis.cancel(); } catch(x) {} }
  if (b.dataset.contoh) speak(Q.baca[+b.dataset.contoh], .85);
- if (b.dataset.rekam) listen(+b.dataset.rekam, Q.baca[+b.dataset.rekam]);
- if (b.id === "cekTulis") {
-  const t = $("tulis").value, n = words(t);
-  const items = [[`Panjang tulisan minimal ${Q.min} kata (sekarang ${n})`, n >= Q.min], ...Q.cek.map(([lab, f]) => [lab, typeof f === "function" ? f(t) : f.test(t)])];
-  $("hasil").innerHTML = items.map(([l, ok]) => `<li class="${ok ? "ok" : "no"}">${esc(l)}</li>`).join("");
- }
- if (b.id === "salin") {
-  const t = `[${LV[lv].nama} – Writing]\nTugas: ${Q.prompt}\n\n${$("tulis").value}`;
-  navigator.clipboard?.writeText(t).then(() => $("salinInfo").textContent = "Tersalin. Tempel di WhatsApp atau Google Classroom.", () => $("salinInfo").textContent = "Gagal menyalin. Blok teksnya lalu salin manual.");
- }
+ if (b.dataset.rekam) { startT(); listen(+b.dataset.rekam, Q.baca[+b.dataset.rekam]); }
+ if (b.id === "kirim") copy($("hasilSkor").dataset.txt, $("kirimInfo"));
+ if (b.id === "cekTulis") { const T = Q.tugas, t = $("tulis").value, n = words(t); const it = [[`Panjang tulisan minimal ${T.min} kata (sekarang ${n})`, n >= T.min], ...T.cek.map(([l,f]) => [l, typeof f === "function" ? f(t) : f.test(t)])]; $("hasilTulis").innerHTML = it.map(([l,ok]) => `<li class="${ok ? "ok" : "no"}">${esc(l)}</li>`).join(""); }
+ if (b.id === "salinTulis") copy(`[${LV[lv].nama} – Writing]\nNama: ${$("nm").value} (${$("kl").value})\nTugas: ${Q.tugas.prompt}\n\n${$("tulis").value}`, $("salinInfo"));
 });
-$("qbox").addEventListener("input", e => { if (e.target.id === "tulis") $("wc").textContent = `${words(e.target.value)} kata · target minimal ${KUIS[lv].writing.min}`; });
+["nm","kl"].forEach(id => { $(id).value = store.get("el-" + id, ""); $(id).addEventListener("change", () => { store.set("el-" + id, $(id).value.trim()); drawBoard(); }); });
+$("fLv").addEventListener("change", drawBoard); $("fSk").addEventListener("change", drawBoard);
+$("lbCopy").addEventListener("click", () => { const rows = best($("fLv").value, $("fSk").value).slice(0,20); copy(`Ranking English Learn – ${LV[$("fLv").value].nama} – ${SK[$("fSk").value][0]}\n` + rows.map((r,i) => `${i+1}. ${r.nm} (${r.kl || "-"}) – ${r.s} (${grade(r.s)[1]}) – ${fmtT(r.t)}`).join("\n"), $("lbInfo")); });
+let resetArm = 0;
+$("lbReset").addEventListener("click", () => { if (!resetArm) { resetArm = 1; $("lbReset").textContent = "Yakin? Klik lagi untuk menghapus"; setTimeout(() => { resetArm = 0; $("lbReset").textContent = "Hapus ranking"; }, 4000); return; } board = []; store.set("el-board", board); resetArm = 0; $("lbReset").textContent = "Hapus ranking"; $("lbInfo").textContent = "Ranking di perangkat ini sudah dihapus."; drawBoard(); });
+$("mdLv").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdLv = b.dataset.ml; drawMedia(); });
+$("mdJn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdJn = b.dataset.mj; drawMedia(); });
 
-$("mgrid").innerHTML = MEDIA.map(m => `<article class="card"><span class="tag" style="background:${WARNA[m.kategori] || "#4b5075"}">${esc(m.kategori)}</span><h3>${esc(m.judul)}</h3><p>${esc(m.ket)}</p><a class="open" href="${esc(m.link)}" target="_blank" rel="noopener">Buka media ↗</a></article>`).join("");
-
-drawPick(); drawMateri(); drawSkills();
+drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia();
 }
 </script>
 </body>
