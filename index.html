@@ -6,6 +6,8 @@
 <title>English Learn – Media Belajar Bahasa Inggris SD, SMP, SMA</title>
 <meta name="description" content="Media belajar Bahasa Inggris lengkap untuk SD, SMP, SMA/SMK, dan tingkat lanjut sesuai Kurikulum Merdeka. Materi dengan contoh, kuis reading, listening, writing, speaking, skor, dan ranking.">
 <meta name="theme-color" content="#3D4FE0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:image" content="https://rayenglishlearn-id.github.io/english-learn/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
@@ -63,7 +65,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accT)}
 .appbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
 .appbar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px var(--display);letter-spacing:-.02em;flex:none}
-.logo svg{width:38px;height:38px;flex:none}
+.logo img{width:34px;height:40px;flex:none;object-fit:contain}
+.help{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);font:800 18px var(--display);color:var(--accT)}
 .tabs{display:flex;gap:4px;margin-left:auto;position:relative}
 .tabs a{position:relative;z-index:1;text-decoration:none;font-weight:700;font-size:16px;padding:9px 14px;border-radius:12px;color:var(--mute);transition:color .25s}
 .tabs a[aria-current=page]{color:var(--on)}
@@ -72,7 +75,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accT)}
 .lvseg button{border:0;background:transparent;border-radius:10px;padding:7px 11px;min-height:38px;font-weight:700;font-size:14px;color:var(--mute);transition:background-color .25s,color .25s}
 .lvseg button[aria-pressed=true]{background:var(--paper);color:var(--accT);box-shadow:0 1px 3px rgba(20,24,60,.18)}
 @media(max-width:900px){.tabs{display:none}.lvseg{margin-left:auto}.logo span{display:none}}
-@media(max-width:360px){.lvseg button{padding:7px 8px;font-size:13px}}
+@media(max-width:360px){.lvseg button{padding:7px 7px;font-size:13px}.appbar .wrap{gap:8px;padding:0 12px}.help{width:36px}}
 
 /* ---------- bottom bar (HP) ---------- */
 .bottombar{display:none}
@@ -103,7 +106,7 @@ main{min-height:70vh;overflow-x:clip}
 <header class="appbar">
  <div class="wrap">
   <a class="logo" href="#beranda" aria-label="English Learn, ke beranda">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--acc)"/><path d="M11 12h11v4h-6.6v2.6h6v3.8h-6V25H22v4H11z" fill="var(--on)"/><circle cx="29" cy="26" r="3.2" fill="var(--acc2)"/></svg>
+   <img src="logo.svg" width="34" height="40" alt="">
    <span>English Learn</span>
   </a>
   <nav class="tabs" id="tabs" aria-label="Halaman">
@@ -111,6 +114,7 @@ main{min-height:70vh;overflow-x:clip}
    <a href="#beranda" data-p="beranda">Beranda</a><a href="#materi" data-p="materi">Materi</a><a href="#kuis" data-p="kuis">Kuis</a><a href="#ranking" data-p="ranking">Ranking</a><a href="#media" data-p="media">Media</a><a href="#info" data-p="info">Info</a>
   </nav>
   <div class="lvseg" id="lvSeg" role="group" aria-label="Pilih jenjang"></div>
+  <button class="help" type="button" id="tourBtn" aria-label="Buka panduan singkat" title="Panduan">?</button>
  </div>
 </header>
 
@@ -484,7 +488,35 @@ footer{padding:22px 0 30px;font-size:14px;color:var(--mute)}footer .wrap{display
 </div></section>
 
 </main>
-<footer><div class="wrap"><span>English Learn, media belajar Bahasa Inggris untuk SD, SMP, SMA/SMK, dan tingkat lanjut</span><a href="#info">Rujukan kurikulum</a></div></footer>
+<style>
+.tour{position:fixed;inset:0;z-index:80}
+.tour .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(10,12,40,.62);transition:all .4s var(--ease);pointer-events:none}
+.tour .hole.none{left:50%!important;top:50%!important;width:0!important;height:0!important}
+.tour .hole::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:3px solid var(--acc2);animation:ring 1.6s ease-out infinite}
+.tour .hole.none::after{display:none}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.tcardx{position:fixed;left:50%;width:min(420px,calc(100% - 24px));transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:24px;padding:20px 20px 16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:top .4s var(--ease),bottom .4s var(--ease)}
+.tcardx .ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.tcardx .ti img{width:38px;height:44px}
+.tcardx .ti span{font-size:30px;line-height:1}
+.tcardx h3{font-size:22px}
+.tcardx p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.tcardx .body{animation:slL .35s var(--ease)}
+.tdots{display:flex;gap:6px;margin-bottom:14px}.tdots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:width .3s var(--ease),background-color .3s}.tdots i.on{width:22px;background:var(--acc)}
+.tnav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tnav .btn{padding:10px 16px;min-height:44px}
+.tnav .skip{border:0;background:transparent;color:var(--mute);font-weight:700;padding:10px 4px;min-height:44px}
+</style>
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tTitle">
+ <div class="hole none" id="tHole"></div>
+ <div class="tcardx" id="tCard">
+  <div class="body" id="tBody"></div>
+  <div class="tdots" id="tDots" aria-hidden="true"></div>
+  <div class="tnav"><button class="skip" type="button" id="tSkip">Lewati</button><div class="row"><button class="btn alt" type="button" id="tPrev">Kembali</button><button class="btn" type="button" id="tNext">Lanjut</button></div></div>
+ </div>
+</div>
+
+<footer><div class="wrap"><span>English Learn, media belajar Bahasa Inggris untuk SD, SMP, SMA/SMK, dan tingkat lanjut</span><span><a href="#info">Rujukan kurikulum</a> · <a href="#" id="tourLink">Buka panduan</a></span></div></footer>
 
 <script src="data/materi.js"></script>
 <script src="data/kuis.js"></script>
@@ -785,6 +817,42 @@ addEventListener("hashchange", () => show(location.hash.slice(1)));
 addEventListener("resize", placeInd);
 document.fonts?.ready.then(placeInd);
 
+/* ---------- panduan singkat ---------- */
+const mob = () => matchMedia("(max-width:900px)").matches;
+const navA = p => document.querySelector((mob() ? "#bottombar" : "#tabs") + ` a[data-p=${p}]`);
+const TOUR = [
+ {ic:"logo", t:"Selamat datang di English Learn!", d:"Panduan ini cuma 6 langkah, kurang dari satu menit. Kamu bisa melewatinya kapan saja."},
+ {ic:"🎒", t:"Pilih jenjangmu", d:"Tekan SD, SMP, SMA, atau Lanjut. Materi, kuis, dan warna web akan menyesuaikan jenjang yang kamu pilih.", el:() => $("lvSeg")},
+ {ic:"🧭", t:"Pindah halaman lewat menu", d:"Semua halaman ada di menu ini: Beranda, Materi, Kuis, Ranking, dan Media.", el:() => mob() ? $("bottombar") : $("tabs")},
+ {ic:"📖", t:"Baca materi", d:"Buka satu materi, tekan 🔊 untuk mendengar contoh kalimat, lalu geser ke kiri atau kanan untuk pindah ke materi berikutnya.", el:() => navA("materi")},
+ {ic:"✍️", t:"Kerjakan kuis", d:"Isi nama panggilan dan kelas, pilih keterampilan, lalu jawab 10 soal satu per satu. Skormu langsung dinilai.", el:() => navA("kuis")},
+ {ic:"🏆", t:"Lihat ranking", d:"Bandingkan skormu dengan siswa lain di ranking bersama. Tekan tombol ? di atas kalau ingin membuka panduan ini lagi.", el:() => navA("ranking")}
+];
+let ti = 0;
+function tourShow(i, dir){
+ ti = i; const s = TOUR[i], el = s.el && s.el(), hole = $("tHole"), card = $("tCard");
+ $("tBody").innerHTML = `<div class="ti">${s.ic === "logo" ? '<img src="logo.svg" alt="">' : `<span aria-hidden="true">${s.ic}</span>`}<h3 id="tTitle">${esc(s.t)}</h3></div><p>${esc(s.d)}</p>`;
+ if (dir) { const b = $("tBody"); b.style.animation = "none"; void b.offsetWidth; b.style.animation = dir > 0 ? "" : "slR .35s var(--ease)"; }
+ $("tDots").innerHTML = TOUR.map((_,k) => `<i class="${k === i ? "on" : ""}"></i>`).join("");
+ $("tPrev").hidden = i === 0; $("tNext").textContent = i === TOUR.length - 1 ? "Mulai belajar" : "Lanjut";
+ if (el && el.offsetParent !== null) {
+  const r = el.getBoundingClientRect(), p = 6;
+  hole.classList.remove("none"); Object.assign(hole.style, {left: r.left - p + "px", top: r.top - p + "px", width: r.width + p*2 + "px", height: r.height + p*2 + "px"});
+  if (r.top > innerHeight / 2) { card.style.top = "auto"; card.style.bottom = (innerHeight - r.top + 18) + "px"; }
+  else { card.style.bottom = "auto"; card.style.top = (r.bottom + 18) + "px"; }
+ } else { hole.classList.add("none"); card.style.bottom = "auto"; card.style.top = "50%"; card.style.transform = "translate(-50%,-50%)"; return; }
+ card.style.transform = "translateX(-50%)";
+}
+function tourOpen(){ if (page !== "beranda") go("beranda"); window.scrollTo({top:0}); $("tour").hidden = false; tourShow(0); setTimeout(() => $("tNext").focus(), 50); }
+function tourClose(){ $("tour").hidden = true; store.set("el-tour", 1); $("tourBtn").focus(); }
+$("tNext").addEventListener("click", () => ti < TOUR.length - 1 ? tourShow(ti + 1, 1) : tourClose());
+$("tPrev").addEventListener("click", () => tourShow(ti - 1, -1));
+$("tSkip").addEventListener("click", tourClose);
+$("tourBtn").addEventListener("click", tourOpen);
+$("tourLink").addEventListener("click", e => { e.preventDefault(); tourOpen(); });
+addEventListener("keydown", e => { if ($("tour").hidden) return; if (e.key === "Escape") tourClose(); if (e.key === "ArrowRight" && ti < TOUR.length - 1) tourShow(ti + 1, 1); if (e.key === "ArrowLeft" && ti > 0) tourShow(ti - 1, -1); });
+addEventListener("resize", () => { if (!$("tour").hidden) tourShow(ti); });
+
 /* ---------- geser (swipe) ---------- */
 function swipe(el, fn){
  let x0 = null, y0 = 0;
@@ -835,6 +903,7 @@ $("mdJn").addEventListener("click", e => { const b = e.target.closest("button");
 
 drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats();
 show(location.hash.slice(1), true); theme();
+if (!store.get("el-tour", 0) && page === "beranda") setTimeout(tourOpen, 900);
 fetch("https://rayenglishlearn.goatcounter.com/counter/TOTAL.json").then(r => r.json()).then(j => { if (j.count != null) { $("stVis").textContent = j.count; $("stVis").parentElement.hidden = false; } }).catch(() => {});
 }
 </script>
