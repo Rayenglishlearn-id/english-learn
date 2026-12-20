@@ -180,7 +180,7 @@ table.lb{width:100%;border-collapse:collapse;font-size:15px}.lb th,.lb td{paddin
    <div class="filters"><div class="seg" id="lbMode" role="group" aria-label="Jenis ranking"><button type="button" data-m="online" aria-pressed="true">🌐 Ranking bersama</button><button type="button" data-m="local" aria-pressed="false">💻 Perangkat ini</button></div><select id="fLv" aria-label="Filter jenjang"></select><select id="fSk" aria-label="Filter keterampilan"></select></div>
    <div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Predikat</th><th>Waktu</th></tr></thead><tbody id="lbBody"></tbody></table></div>
    <p class="note" id="lbMeta" style="margin:10px 0 0"></p>
-   <div class="row" style="margin-top:14px"><button class="btn alt" type="button" id="lbCopy">Salin ranking</button><button class="btn alt" type="button" id="lbReset">Hapus ranking</button><span class="note" id="lbInfo"></span></div>
+   <div class="row" style="margin-top:14px"><button class="btn alt" type="button" id="lbRefresh">🔄 Muat ulang</button><button class="btn alt" type="button" id="lbCopy">Salin ranking</button><button class="btn alt" type="button" id="lbReset">Hapus ranking</button><span class="note" id="lbInfo"></span></div>
   </div>
   <div class="panel">
    <h3>Rapor saya</h3>
@@ -394,19 +394,19 @@ function kirimSkor(d){
   }).catch(() => { if (st()) st().textContent = "Skor tersimpan di perangkat ini. Ranking bersama belum bisa dihubungi, periksa internet."; });
 }
 function loadStats(){
- fetch(SCORE_API + "?action=stats").then(r => r.json()).then(j => { if (j.ok && $("stPlay")) { $("stPlay").textContent = j.players; $("stPlay").parentElement.hidden = false; } }).catch(() => {});
+ fetch(SCORE_API + "?action=stats&_=" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { if (j.ok && $("stPlay")) { $("stPlay").textContent = j.players; $("stPlay").parentElement.hidden = false; } }).catch(() => {});
 }
 function rowHTML(r, i, me){ const g = grade(r.s); return `<tr class="${String(r.nm).toLowerCase()===me && me ? "me" : ""}"><td class="n ${i<3 ? "medal"+(i+1) : ""}">${i<3 ? ["🥇","🥈","🥉"][i] : i+1}</td><td>${esc(r.nm)}</td><td>${esc(r.kl || "–")}</td><td><b>${r.s}</b></td><td><span class="grade" style="background:${g[4]}">${g[1]}</span></td><td>${fmtT(r.t)}</td></tr>`; }
 function drawBoard(){
  const fl = $("fLv").value || lv, fs = $("fSk").value || "reading", me = $("nm").value.trim().toLowerCase();
- $("lbReset").hidden = lbMode === "online";
+ $("lbReset").hidden = lbMode === "online"; $("lbRefresh").hidden = lbMode !== "online";
  if (lbMode === "online") {
   const key = fl + ":" + fs, put = j => { shown = j.rows || []; $("lbBody").innerHTML = shown.length ? shown.map((r,i) => rowHTML(r, i, me)).join("") : `<tr><td colspan="6" class="note">Belum ada skor di ranking bersama untuk kuis ini. Jadilah yang pertama!</td></tr>`; $("lbMeta").textContent = `20 besar dari ${j.players || 0} siswa · diperbarui ${new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"})}`; };
   if (onCache[key]) put(onCache[key]);
   else {
    $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Memuat ranking bersama…</td></tr>`; $("lbMeta").textContent = "";
    const id = ++onReq;
-   fetch(SCORE_API + "?lv=" + encodeURIComponent(fl) + "&sk=" + encodeURIComponent(fs)).then(r => r.json()).then(j => { if (!j.ok) throw 0; onCache[key] = j; if (id === onReq && lbMode === "online") put(j); })
+   fetch(SCORE_API + "?lv=" + encodeURIComponent(fl) + "&sk=" + encodeURIComponent(fs) + "&_=" + Date.now(), {cache:"no-store"}).then(r => r.json()).then(j => { if (!j.ok) throw 0; onCache[key] = j; if (id === onReq && lbMode === "online") put(j); })
     .catch(() => { if (id === onReq && lbMode === "online") { shown = []; $("lbBody").innerHTML = `<tr><td colspan="6" class="note">Ranking bersama belum bisa dimuat. Periksa internet, atau pilih “Perangkat ini”.</td></tr>`; } });
   }
  }
@@ -470,6 +470,9 @@ $("qbox").addEventListener("click", e => {
 ["nm","kl"].forEach(id => { $(id).value = store.get("el-" + id, ""); $(id).addEventListener("change", () => { store.set("el-" + id, $(id).value.trim()); drawBoard(); }); });
 $("fLv").addEventListener("change", drawBoard); $("fSk").addEventListener("change", drawBoard);
 $("lbMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lbMode = b.dataset.m; $("lbMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (lbMode === "online") onCache = {}; drawBoard(); });
+$("lbRefresh").addEventListener("click", () => { onCache = {}; drawBoard(); loadStats(); });
+setInterval(() => { if (lbMode === "online" && !document.hidden) { onCache = {}; drawBoard(); } }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lbMode === "online") { onCache = {}; drawBoard(); loadStats(); } });
 $("lbCopy").addEventListener("click", () => { const rows = shown; copy(`Ranking English Learn – ${LV[$("fLv").value].nama} – ${SK[$("fSk").value][0]}\n` + rows.map((r,i) => `${i+1}. ${r.nm} (${r.kl || "-"}) – ${r.s} (${grade(r.s)[1]}) – ${fmtT(r.t)}`).join("\n"), $("lbInfo")); });
 let resetArm = 0;
 $("lbReset").addEventListener("click", () => { if (!resetArm) { resetArm = 1; $("lbReset").textContent = "Yakin? Klik lagi untuk menghapus"; setTimeout(() => { resetArm = 0; $("lbReset").textContent = "Hapus ranking"; }, 4000); return; } board = []; store.set("el-board", board); resetArm = 0; $("lbReset").textContent = "Hapus ranking"; $("lbInfo").textContent = "Ranking di perangkat ini sudah dihapus."; drawBoard(); });
