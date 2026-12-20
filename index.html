@@ -773,7 +773,7 @@ function show(p, first){
  if (!PAGES.includes(p)) p = "beranda";
  if (p === page) return;
  const from = PAGES.indexOf(page), to = PAGES.indexOf(p), el = $("p-" + p), old = page && $("p-" + page);
- if (old) old.classList.remove("on");
+ document.querySelectorAll(".page.on").forEach(x => x.classList.remove("on"));
  el.classList.add("on"); page = p;
  document.querySelectorAll("#tabs a, #bottombar a").forEach(a => { if (a.dataset.p === p) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
  placeInd();
