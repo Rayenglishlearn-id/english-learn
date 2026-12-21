@@ -127,6 +127,9 @@ main{min-height:70vh;overflow-x:clip}
 <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
 <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 </defs></svg>
 
@@ -364,7 +367,7 @@ main{min-height:70vh;overflow-x:clip}
 @keyframes cardIn{0%{opacity:0;transform:translateY(12px) scale(.98)}100%{opacity:1;transform:none}}
 </style>
 <section class="page" id="p-materi" data-p="materi" aria-labelledby="mTitle"><div class="wrap">
- <div class="seg subtabs" id="mTabs" role="tablist" aria-label="Bagian materi"><button type="button" role="tab" data-t="materi" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Materi</button><button type="button" role="tab" data-t="rumus" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-formula"/></svg> Rumus</button><button type="button" role="tab" data-t="kamus" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg> Kamus</button></div>
+ <div class="seg subtabs" id="mTabs" role="tablist" aria-label="Bagian materi"><button type="button" role="tab" data-t="materi" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Materi</button><button type="button" role="tab" data-t="rumus" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-formula"/></svg> Rumus</button><button type="button" role="tab" data-t="kamus" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg> Kamus</button><button type="button" role="tab" data-t="ai" aria-pressed="false" id="aiTab"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> Tanya AI</button></div>
  <div id="tMateri">
  <div class="phead"><h2 id="mTitle">Materi</h2><span class="chip" id="mChip"></span><p class="lead" id="mLead"></p></div>
  <div class="prog">
@@ -382,8 +385,26 @@ main{min-height:70vh;overflow-x:clip}
  <div id="tKamus" hidden>
   <div class="phead"><h2>Kamus kata kerja</h2><span class="chip" id="kCount"></span><p class="lead">Bentuk V1, V2, dan V3 lengkap dengan arti, contoh kalimat, dan pelafalan. Ketik dalam bahasa Inggris atau Indonesia.</p></div>
   <div class="kbar"><input id="kSearch" type="search" placeholder="Cari: go, went, pergi…" autocomplete="off" aria-label="Cari kata kerja"><div class="pills" id="kFil" role="group" aria-label="Jenis kata kerja"></div><div class="seg kmode" id="kMode" role="group" aria-label="Tampilan"><button type="button" data-m="list" aria-pressed="true">Daftar</button><button type="button" data-m="card" aria-pressed="false">Kartu hafalan</button></div></div>
+  <div id="kOnline" class="konline" aria-live="polite"></div>
   <div id="kList" class="klist"></div>
   <div id="kCard" class="kcardwrap" hidden></div>
+ </div>
+ <div id="tAi" hidden>
+  <div class="phead"><h2>Tanya AI</h2><span class="chip">SMA/SMK &amp; Lanjut</span><p class="lead">Tutor AI open source yang berjalan langsung di perangkatmu. Pertanyaanmu tidak dikirim ke server mana pun. Tanyakan grammar, minta contoh kalimat, atau minta tulisanmu dikoreksi.</p></div>
+  <div class="aibox">
+   <div id="aiSetup" class="aisetup">
+    <p class="note" id="aiSupport"></p>
+    <div class="pills" id="aiModel" role="group" aria-label="Pilih model AI"><button type="button" data-m="Qwen2.5-0.5B-Instruct" aria-pressed="true">Ringan · unduhan sekitar 300 MB</button><button type="button" data-m="Qwen2.5-1.5B-Instruct" aria-pressed="false">Lebih pintar · sekitar 900 MB</button></div>
+    <div class="row"><button class="btn" type="button" id="aiStart"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Unduh &amp; aktifkan AI</button><span class="note">Unduhan hanya sekali, lalu tersimpan di perangkat ini. Sebaiknya pakai Wi-Fi.</span></div>
+    <div class="aiprog" id="aiProg" hidden><div class="sbar"><i id="aiBar"></i></div><span class="note" id="aiProgTxt"></span></div>
+   </div>
+   <div id="aiChat" class="aichat" hidden>
+    <div class="aimsgs" id="aiMsgs" aria-live="polite"></div>
+    <div class="try" id="aiTry"><span>Coba tanya:</span><button type="button">Apa beda simple past dan present perfect?</button><button type="button">Buat 5 contoh kalimat passive voice.</button><button type="button">Koreksi: She don't like swimming.</button></div>
+    <form class="aiform" id="aiForm"><textarea id="aiIn" rows="2" placeholder="Tulis pertanyaanmu tentang bahasa Inggris…" aria-label="Pertanyaan untuk AI"></textarea><button class="btn" type="submit" id="aiSend" aria-label="Kirim"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></form>
+    <p class="note">AI bisa salah. Cocokkan lagi dengan materi atau tanyakan ke gurumu. <button type="button" class="linkbtn" id="aiClear">Mulai percakapan baru</button> · <button type="button" class="linkbtn" id="aiDel">Hapus model dari perangkat</button></p>
+   </div>
+  </div>
  </div>
 </div></section>
 
@@ -881,6 +902,46 @@ footer a{color:#5B4BD6}
 .tdots i.on{background:var(--ink)}
 .confetti i:nth-child(3n){background:var(--lime)!important}
 
+/* sumber terbuka & AI */
+.konline{margin-bottom:16px}
+.konote{display:flex;gap:8px;align-items:center}
+.ocard{background:#fff;box-shadow:inset 0 0 0 1.5px #DCD6FA;border-radius:22px;padding:20px 22px;display:grid;gap:14px;animation:cardIn .35s var(--ease) both}
+.oh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.oh b{font:800 28px var(--display);letter-spacing:-.03em}
+.oh .ph{color:var(--mute);font-size:17px}
+.ocard .say,.exrow .say{width:42px;height:42px;border-radius:12px;border:0;display:grid;place-items:center;background:var(--tint);color:#5B4BD6}
+.omeans{display:grid;gap:10px}
+.omeans .pos{display:inline-block;font-size:13px;font-weight:700;color:#5B4BD6;background:var(--tint);border-radius:99px;padding:2px 10px}
+.omeans ol{margin:6px 0 0;padding-left:22px}.omeans li{margin:4px 0}
+.omeans em{display:block;color:var(--mute);font-style:italic;font-size:15px}
+.osyn{margin:0}
+.oex{display:grid;gap:8px}
+.exrow{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft2);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:8px 12px}
+.exrow span{display:block;font-weight:600}.exrow small{color:var(--mute);font-size:14px}
+.osrc a{color:#5B4BD6}
+.ltres:empty{display:none}
+.ltres{display:grid;gap:8px}
+.lth{margin:0}.lth.ok{color:var(--ok)}
+.ltlist{margin:0;padding-left:22px;display:grid;gap:8px}
+.ltlist li{background:var(--soft2);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:10px 12px}
+.ltlist p{margin:0 0 4px}.ltlist mark{background:#FFE0DB;color:var(--bad);border-radius:4px;padding:0 2px}
+.ltlist span{display:block;font-size:15px;color:var(--mute)}.ltlist .rep{color:var(--ink)}
+.aibox{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:28px;padding:24px;display:grid;gap:16px}
+.aisetup{display:grid;gap:14px}
+.aiprog{display:grid;gap:6px}
+.aichat{display:grid;gap:12px}
+.aimsgs{display:flex;flex-direction:column;gap:10px;max-height:min(56vh,520px);overflow-y:auto;padding:4px}
+.aim{max-width:85%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;line-height:1.55;animation:cardIn .3s var(--ease) both}
+.aim.ai{align-self:flex-start;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px}
+.aim.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.aiform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.aiform textarea{min-height:52px;resize:vertical}
+.aiform .btn{width:52px;height:52px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.aisetup.off #aiModel,.aisetup.off .row{display:none}
+@media(max-width:520px){.subtabs button{padding:9px 6px;font-size:14px;gap:5px;white-space:nowrap}.subtabs .ic{width:16px;height:16px}}
+.linkbtn{border:0;background:none;color:#5B4BD6;font-weight:600;padding:0;text-decoration:underline;cursor:pointer;font-size:inherit}
+#aiTry button{text-align:left}
 </style>
 <script src="data/materi.js"></script>
 <script src="data/kuis.js"></script>
@@ -998,7 +1059,7 @@ function drawQuiz(){
   h += `<div class="part">${Q.baca.map((s,i) => `<div class="sayitem"><q>${i+1}. ${esc(s)}</q><div class="row"><button class="btn alt" type="button" data-contoh="${i}">▶ Contoh</button><button class="btn" type="button" data-rekam="${i}">🎤 Rekam</button></div><div class="meter"><i id="m${i}"></i></div><div class="heard" id="h${i}"></div></div>`).join("")}</div>`;
  }
  h += submitRow;
- if (sk === "writing") { const T = Q.tugas; h += `<div class="part"><h4>Bonus: tugas menulis bebas</h4><p class="hint"><b>Tugas:</b> ${esc(T.prompt)}</p><label for="tulis" class="note">Pisahkan paragraf dengan baris kosong.</label><textarea id="tulis" spellcheck="true" placeholder="Start writing here..."></textarea><span class="note" id="wc">0 kata · target minimal ${T.min}</span><div class="row"><button class="btn" type="button" id="cekTulis">Periksa tulisan</button><button class="btn alt" type="button" id="salinTulis">Salin untuk dikirim ke guru</button><span class="note" id="salinInfo"></span></div><ul class="checks" id="hasilTulis"></ul><div><b>Rubrik penilaian guru</b><ol class="rub">${T.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div><p class="note">Tugas bebas dinilai guru dan tidak masuk ranking.</p></div>`; }
+ if (sk === "writing") { const T = Q.tugas; h += `<div class="part"><h4>Bonus: tugas menulis bebas</h4><p class="hint"><b>Tugas:</b> ${esc(T.prompt)}</p><label for="tulis" class="note">Pisahkan paragraf dengan baris kosong.</label><textarea id="tulis" spellcheck="true" placeholder="Start writing here..."></textarea><span class="note" id="wc">0 kata · target minimal ${T.min}</span><div class="row"><button class="btn" type="button" id="cekTulis">Periksa tulisan</button><button class="btn alt" type="button" id="cekGrammar"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Cek grammar otomatis</button><button class="btn alt" type="button" id="salinTulis">Salin untuk dikirim ke guru</button><span class="note" id="salinInfo"></span></div><ul class="checks" id="hasilTulis"></ul><div id="hasilLT" class="ltres" aria-live="polite"></div><div><b>Rubrik penilaian guru</b><ol class="rub">${T.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div><p class="note">Tugas bebas dinilai guru dan tidak masuk ranking.</p></div>`; }
  if (sk === "speaking") h += `<div class="part"><h4>Bonus: berbicara bebas</h4><p class="hint">${esc(Q.bebas)}</p><div><b>Rubrik penilaian guru</b><ol class="rub">${Q.rubrik.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div><p class="note">Rekam dirimu dengan HP lalu kirim ke guru, atau tampil langsung di kelas.</p></div>`;
  box.innerHTML = h;
  setupSteps();
@@ -1150,7 +1211,8 @@ function drawMedia(){
 
 /* ---------- events ---------- */
 function theme(){ document.documentElement.dataset.lv = lv; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = "#211A4A"; sayI = 0; sayNext(); placeInd(); }
-function setLv(k){ lv = k; mdLv = k; kat = "Semua"; gLv = "ini"; store.set("el-lv", k); theme(); drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawMedia(); drawRumus(); drawKamus(); drawDaily(); }
+function aiVis(){ const ok = RANK[lv] >= 2; $("aiTab").hidden = !ok; if (!ok && !$("tAi").hidden) setMTab("materi"); }
+function setLv(k){ lv = k; mdLv = k; kat = "Semua"; gLv = "ini"; store.set("el-lv", k); theme(); drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawMedia(); drawRumus(); drawKamus(); drawDaily(); aiVis(); }
 $("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setLv(b.dataset.lv); setTimeout(() => go("materi"), 180); });
 $("lvSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.lv === lv) return; setLv(b.dataset.lv); });
 
@@ -1175,7 +1237,7 @@ function placeInd(){
 }
 function go(p){ if (location.hash !== "#" + p) location.hash = p; else show(p); }
 function show(p, first){
- const AL = {kamus:["materi","kamus"], rumus:["materi","rumus"], harian:["kuis","harian"]};
+ const AL = {kamus:["materi","kamus"], rumus:["materi","rumus"], harian:["kuis","harian"], ai:["materi","ai"]};
  if (AL[p]) { const [pg, sub] = AL[p]; if (pg === "materi") setMTab(sub); else if (sk !== sub) { sk = sub; drawSkills(); } p = pg; }
  else if (p === "materi" && first) setMTab("materi");
  if (!PAGES.includes(p)) p = "beranda";
@@ -1258,7 +1320,9 @@ function drawRumus(){
  $("gGrid").innerHTML = rows.length ? rows.map((g,i) => `<article class="gcard anim-in" id="g-${i}" data-topic="${esc(g[0])}" style="animation-delay:${Math.min(i,8)*40}ms"><div class="gh"><h3>${esc(g[0])}</h3><span class="lv">${esc(LV[lvOf(g[1])].nama)}</span></div><div class="frm">${g[2] ? `<div class="p"><b>+</b>${esc(g[2])}</div>` : ""}${g[3] && g[3] !== "-" ? `<div class="n"><b>−</b>${esc(g[3])}</div>` : ""}${g[4] && g[4] !== "-" ? `<div class="t"><b>?</b>${esc(g[4])}</div>` : ""}</div>${g[5] ? `<p><b>Fungsi:</b> ${esc(g[5])}</p>` : ""}${g[6] && g[6] !== "-" ? `<p><b>Kata kunci:</b> ${esc(g[6])}</p>` : ""}${g[7] ? `<div class="exg"><button type="button" data-say="${esc(g[7])}" aria-label="Dengarkan contoh">${IC("vol")}</button><div><b>${esc(g[7])}</b><span>${esc(g[8] || "")}</span></div></div>` : ""}<div class="row"><a class="btn alt" href="#harian">Latihan harian</a></div></article>`).join("") : `<p class="empty">Rumus sedang dimuat…</p>`;
 }
 function setMTab(t){
- ["materi","rumus","kamus"].forEach(k => $("t" + k[0].toUpperCase() + k.slice(1)).hidden = k !== t);
+ if (t === "ai" && RANK[lv] < 2) t = "materi";
+ if (t === "ai") aiPrep();
+ ["materi","rumus","kamus","ai"].forEach(k => $("t" + k[0].toUpperCase() + k.slice(1)).hidden = k !== t);
  $("mTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
  const el = $("t" + t[0].toUpperCase() + t.slice(1)); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate([{opacity:0, transform:"translateY(10px)"},{opacity:1, transform:"none"}], {duration:300, easing:"ease-out"});
 }
@@ -1284,7 +1348,7 @@ function drawKCard(dir){
  kI = (kI + rows.length) % rows.length; const v = rows[kI];
  $("kCard").innerHTML = `<button type="button" class="kc${kFlip ? " flip" : ""}${dir ? (dir > 0 ? " swl" : " swr") : ""}" id="kcBtn" aria-label="Kartu ${esc(v[0])}, tekan untuk membalik"><div class="in"><div class="fa fr"><b>${esc(v[0])}</b><span>${esc(v[3])}</span><small>Tekan untuk melihat V2 dan V3</small></div><div class="fa bk"><b>${esc(v[0])} → ${esc(v[1])} → ${esc(v[2])}</b><span>${esc(v[4])}</span><small>${esc(v[5])}</small></div></div></button><div class="kcnav"><button type="button" id="kcPrev" aria-label="Kata sebelumnya">←</button><span>${kI + 1} / ${rows.length}</span><button type="button" id="kcNext" aria-label="Kata berikutnya">→</button><button type="button" class="say" data-say="${esc(v[0] + ", " + v[1] + ", " + v[2])}" aria-label="Dengarkan">${IC("vol")}</button></div>`;
 }
-$("kSearch").addEventListener("input", () => { kI = 0; drawKamus(); });
+$("kSearch").addEventListener("input", () => { kI = 0; drawKamus(); onlineLookup($("kSearch").value); });
 $("kFil").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { kJn = b.dataset.k; kI = 0; drawKamus(); } });
 $("kMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kMode = b.dataset.m; $("kMode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); kFlip = false; drawKamus(); });
 $("kCard").addEventListener("click", e => { if (e.target.closest("#kcBtn")) { kFlip = !kFlip; e.target.closest("#kcBtn").classList.toggle("flip", kFlip); } if (e.target.closest("#kcNext")) { kI++; kFlip = false; drawKCard(1); } if (e.target.closest("#kcPrev")) { kI--; kFlip = false; drawKCard(-1); } });
@@ -1295,12 +1359,109 @@ $("qSearch").addEventListener("input", () => {
  if (q.length >= 2) {
   BANK.kamus.forEach(v => { if (normK(v.slice(0, 4).join(" ")).includes(q)) qHits.push({k:"Kamus", t:`${v[0]} → ${v[1]} → ${v[2]}`, s:v[3], go:() => { go("kamus"); $("kSearch").value = v[0]; drawKamus(); }}); });
   BANK.grammar.forEach(g => { if (normK(g[0] + " " + g[5]).includes(q)) qHits.push({k:"Rumus", t:g[0], s:LV[lvOf(g[1])].nama, go:() => { if (RANK[lvOf(g[1])] > RANK[lv]) { gLv = "semua"; drawRumus(); } go("rumus"); setTimeout(() => document.querySelector(`.gcard[data-topic="${CSS.escape(g[0])}"]`)?.scrollIntoView({block:"center", behavior:"smooth"}), 420); }}); });
+  if (/^[a-z][a-z' -]{1,30}$/.test(q)) qHits.push({k:"Online", t:`Cari “${$("qSearch").value.trim()}” di kamus online`, s:"Arti dalam bahasa Inggris, pelafalan, dan contoh kalimat", go:() => { go("kamus"); $("kSearch").value = $("qSearch").value.trim(); drawKamus(); onlineLookup($("kSearch").value); }});
   list().forEach((m,i) => { if (normK(m.t + " " + m.k).includes(q)) qHits.push({k:"Materi", t:m.t, s:m.k, go:() => { go("materi"); setTimeout(() => openReader(i), 300); }}); });
  }
- $("qRes").innerHTML = q.length < 2 ? "" : qHits.length ? qHits.slice(0, 8).map((x,i) => `<li><button type="button" data-qi="${i}"><span class="k">${x.k}</span><b>${esc(x.t)}</b><span class="s">${esc(x.s)}</span></button></li>`).join("") : `<li class="note">Tidak ada hasil untuk “${esc($("qSearch").value)}”.</li>`;
+ $("qRes").innerHTML = q.length < 2 ? "" : qHits.length ? qHits.sort((a,b) => (a.k === "Online") - (b.k === "Online")).slice(0, 8).map((x,i) => `<li><button type="button" data-qi="${i}"><span class="k">${x.k}</span><b>${esc(x.t)}</b><span class="s">${esc(x.s)}</span></button></li>`).join("") : `<li class="note">Tidak ada hasil untuk “${esc($("qSearch").value)}”.</li>`;
 });
 $("qTry").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("qSearch").value = b.textContent; $("qSearch").dispatchEvent(new Event("input")); $("qSearch").focus(); });
 $("qRes").addEventListener("click", e => { const b = e.target.closest("[data-qi]"); if (b) qHits[+b.dataset.qi]?.go(); });
+
+/* ---------- sumber terbuka: kamus online, Tatoeba, LanguageTool ---------- */
+const OCACHE = new Map(); let oTimer = null, oReq = 0;
+function onlineLookup(raw){
+ clearTimeout(oTimer); const w = String(raw || "").trim().toLowerCase(), box = $("kOnline");
+ if (!/^[a-z][a-z' -]{1,30}$/.test(w)) { box.innerHTML = w ? "" : `<p class="note konote">${IC("globe")} Ketik kata bahasa Inggris untuk mencari di kamus online. Tidak terbatas pada daftar di bawah.</p>`; return; }
+ box.innerHTML = `<div class="ocard"><p class="note">Mencari “${esc(w)}” di kamus online…</p></div>`;
+ oTimer = setTimeout(async () => {
+  const id = ++oReq;
+  if (!OCACHE.has(w)) {
+   const tm = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+   const [d, t] = await Promise.all([
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(w), {signal: tm(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch("https://api.tatoeba.org/unstable/sentences?lang=eng&q=" + encodeURIComponent(w) + "&trans:lang=ind&showtrans:lang=ind&sort=relevance&limit=6", {signal: tm(8000)}).then(r => r.ok ? r.json() : null).catch(() => null)
+   ]);
+   OCACHE.set(w, {d, t});
+  }
+  if (id !== oReq) return;
+  const {d, t} = OCACHE.get(w), e = Array.isArray(d) ? d[0] : null;
+  const ph = e?.phonetics?.find(x => x.audio) || {}, phon = e?.phonetic || e?.phonetics?.find(x => x.text)?.text || "";
+  const means = (e?.meanings || []).slice(0, 3), syn = [...new Set((e?.meanings || []).flatMap(m => m.synonyms || []))].slice(0, 6);
+  const ex = (t?.data || []).map(s => [s.text, (s.translations || []).flat().find(x => x && x.lang === "ind")?.text]).filter(x => x[1]).slice(0, 5);
+  if (!e && !ex.length) { box.innerHTML = `<div class="ocard"><p class="note">Kata “${esc(w)}” tidak ditemukan di kamus online. Periksa ejaannya, atau coba bentuk dasarnya (misalnya “go”, bukan “goes”).</p></div>`; return; }
+  box.innerHTML = `<div class="ocard"><div class="oh"><span class="chip">Kamus online</span><b>${esc(e?.word || w)}</b>${phon ? `<span class="ph">${esc(phon)}</span>` : ""}<button type="button" class="say" data-oaudio="${esc(ph.audio || "")}" data-oword="${esc(e?.word || w)}" aria-label="Dengarkan pelafalan">${IC("vol")}</button></div>`
+   + (means.length ? `<div class="omeans">${means.map(m => `<div><span class="pos">${esc(m.partOfSpeech)}</span><ol>${m.definitions.slice(0, 2).map(df => `<li>${esc(df.definition)}${df.example ? `<em>“${esc(df.example)}”</em>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>` : "")
+   + (syn.length ? `<p class="osyn"><b>Sinonim:</b> ${syn.map(esc).join(", ")}</p>` : "")
+   + (ex.length ? `<div class="oex"><b>Contoh kalimat dengan terjemahan</b>${ex.map(([en, id]) => `<div class="exrow"><button type="button" class="say" data-say="${esc(en)}" aria-label="Dengarkan kalimat">${IC("vol")}</button><div><span>${esc(en)}</span><small>${esc(id)}</small></div></div>`).join("")}</div>` : "")
+   + `<p class="note osrc">Sumber: ${e ? `<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a> (Wiktionary)` : ""}${e && ex.length ? " · " : ""}${ex.length ? `<a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR` : ""}</p></div>`;
+ }, 450);
+}
+$("kOnline").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ if (b.dataset.say) speak(b.dataset.say, .85);
+ else if (b.dataset.oword != null) { if (b.dataset.oaudio) new Audio(b.dataset.oaudio).play().catch(() => speak(b.dataset.oword, .8)); else speak(b.dataset.oword, .8); }
+});
+let ltBusy = false;
+async function ltCheck(text){
+ const box = $("hasilLT"); text = String(text || "").trim();
+ if (words(text) < 3) { box.innerHTML = `<p class="note">Tulis minimal satu kalimat dulu, lalu tekan Cek grammar otomatis.</p>`; return; }
+ if (ltBusy) return; ltBusy = true; box.innerHTML = `<p class="note">Memeriksa grammar dan ejaan…</p>`;
+ try {
+  const r = await fetch("https://api.languagetool.org/v2/check", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams({text: text.slice(0, 6000), language: "en-US", level: "default"})});
+  if (r.status === 429) throw new Error("limit");
+  const j = await r.json(), m = j.matches || [];
+  box.innerHTML = m.length ? `<p class="lth"><b>${m.length} saran perbaikan</b> dari LanguageTool</p><ol class="ltlist">${m.slice(0, 20).map(x => { const c = x.context, bad = c.text.substr(c.offset, c.length); return `<li><p>${esc(c.text.slice(0, c.offset))}<mark>${esc(bad)}</mark>${esc(c.text.slice(c.offset + c.length))}</p><span>${esc(x.message)}</span>${x.replacements?.length ? `<span class="rep">Saran: ${x.replacements.slice(0, 3).map(v => `<b>${esc(v.value)}</b>`).join(", ")}</span>` : ""}</li>`; }).join("")}</ol><p class="note">Pemeriksaan otomatis bisa keliru. Tetap baca ulang tulisanmu.</p>`
+   : `<p class="lth ok"><b>Tidak ditemukan kesalahan grammar atau ejaan.</b> Bagus! Tetap baca ulang isi dan susunan paragrafmu.</p>`;
+ } catch (err) {
+  box.innerHTML = `<p class="note">${err.message === "limit" ? "Terlalu banyak pemeriksaan dalam satu menit. Tunggu sebentar, lalu coba lagi." : "Pemeriksa grammar belum bisa dihubungi. Periksa internetmu, lalu coba lagi."}</p>`;
+ } finally { setTimeout(() => ltBusy = false, 3000); }
+}
+/* ---------- Tanya AI (WebLLM, berjalan di perangkat) ---------- */
+const AI_LIB = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.80/+esm";
+const AI_SYS = "Kamu adalah tutor Bahasa Inggris yang ramah untuk siswa SMA/SMK dan mahasiswa di Indonesia. Jawab dalam Bahasa Indonesia yang sederhana dan jelas. Saat memberi contoh, tulis kalimat bahasa Inggrisnya lalu artinya. Saat mengoreksi kalimat, tulis versi yang benar dan jelaskan alasannya singkat. Hanya bantu hal yang berhubungan dengan belajar bahasa Inggris; jika ditanya hal lain, tolak dengan sopan dan ajak kembali belajar. Jangan meminta atau menyimpan data pribadi. Jawab maksimal sekitar 150 kata.";
+let aiEngine = null, aiLib = null, aiModelBase = "Qwen2.5-0.5B-Instruct", aiModelId = "", aiHist = [], aiBusy = false;
+async function aiPrep(){
+ if (aiEngine) return;
+ const s = $("aiSupport");
+ if (!navigator.gpu) { $("aiSetup").classList.add("off"); s.innerHTML = "Perangkat atau browser ini belum mendukung WebGPU, jadi Tanya AI tidak bisa dijalankan di sini. Coba pakai Chrome atau Edge versi terbaru di laptop, atau HP Android yang lebih baru."; $("aiStart").disabled = true; return; }
+ let f16 = false; try { const a = await navigator.gpu.requestAdapter(); f16 = !!a && a.features.has("shader-f16"); if (!a) throw 0; } catch { $("aiSetup").classList.add("off"); s.textContent = "WebGPU tidak bisa dipakai di perangkat ini, jadi Tanya AI belum bisa dijalankan. Coba pakai Chrome atau Edge versi terbaru di laptop."; $("aiStart").disabled = true; return; }
+ aiModelId = q => q + (f16 ? "-q4f16_1-MLC" : "-q4f32_1-MLC");
+ s.textContent = "Perangkatmu mendukung AI di browser. Pilih model, lalu tekan Unduh & aktifkan AI.";
+}
+$("aiModel").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || aiEngine) return; aiModelBase = b.dataset.m; $("aiModel").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+$("aiStart").addEventListener("click", async () => {
+ if (aiEngine || aiBusy) return; aiBusy = true; $("aiStart").disabled = true; $("aiProg").hidden = false; $("aiProgTxt").textContent = "Menyiapkan…";
+ try {
+  aiLib = aiLib || await import(AI_LIB);
+  const id = typeof aiModelId === "function" ? aiModelId(aiModelBase) : aiModelBase + "-q4f16_1-MLC";
+  aiEngine = await aiLib.CreateMLCEngine(id, {initProgressCallback: p => { $("aiBar").style.width = Math.round((p.progress || 0) * 100) + "%"; $("aiProgTxt").textContent = (p.progress >= 1 ? "Hampir siap… " : `Mengunduh dan memuat model ${Math.round((p.progress || 0) * 100)}%. `) + "Jangan tutup halaman ini."; }});
+  aiEngine.__id = id;
+  $("aiSetup").hidden = true; $("aiChat").hidden = false; aiHist = []; aiAdd("ai", "Halo! Aku tutor bahasa Inggrismu. Mau tanya apa hari ini? Misalnya beda dua tense, arti ungkapan, atau koreksi kalimatmu.");
+ } catch (err) {
+  $("aiProgTxt").textContent = "Gagal memuat AI. Pastikan internet stabil dan memori perangkat cukup, lalu coba lagi. Kalau tetap gagal, pilih model Ringan.";
+  $("aiStart").disabled = false; aiEngine = null;
+ } finally { aiBusy = false; }
+});
+function aiAdd(who, text){ const d = document.createElement("div"); d.className = "aim " + who; d.textContent = text; $("aiMsgs").append(d); $("aiMsgs").scrollTop = 1e9; return d; }
+async function aiAsk(q){
+ q = q.trim(); if (!q || !aiEngine || aiBusy) return; aiBusy = true; $("aiSend").disabled = true;
+ aiAdd("me", q); aiHist.push({role:"user", content:q}); const out = aiAdd("ai", "…"); let txt = "";
+ try {
+  const st = await aiEngine.chat.completions.create({messages:[{role:"system", content:AI_SYS}, ...aiHist.slice(-6)], stream:true, temperature:.4, max_tokens:450});
+  for await (const c of st) { txt += c.choices[0]?.delta?.content || ""; out.textContent = txt; $("aiMsgs").scrollTop = 1e9; }
+  aiHist.push({role:"assistant", content:txt});
+ } catch { out.textContent = "Maaf, AI sedang bermasalah. Coba tanyakan lagi."; }
+ finally { aiBusy = false; $("aiSend").disabled = false; }
+}
+$("aiForm").addEventListener("submit", e => { e.preventDefault(); const v = $("aiIn").value; $("aiIn").value = ""; aiAsk(v); });
+$("aiIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("aiForm").requestSubmit(); } });
+$("aiTry").addEventListener("click", e => { const b = e.target.closest("button"); if (b) aiAsk(b.textContent); });
+$("aiClear").addEventListener("click", () => { aiHist = []; $("aiMsgs").innerHTML = ""; aiEngine?.resetChat?.(); aiAdd("ai", "Percakapan baru dimulai. Silakan bertanya."); });
+$("aiDel").addEventListener("click", async () => {
+ if (!aiEngine || !confirm("Hapus model AI dari perangkat ini? Kamu harus mengunduhnya lagi kalau ingin memakai Tanya AI.")) return;
+ const id = aiEngine.__id; try { await aiEngine.unload(); await aiLib.deleteModelAllInfoInCache(id); } catch {}
+ aiEngine = null; $("aiChat").hidden = true; $("aiSetup").hidden = false; $("aiProg").hidden = true; $("aiStart").disabled = false; $("aiMsgs").innerHTML = "";
+});
 
 /* ---------- panduan singkat ---------- */
 const mob = () => matchMedia("(max-width:900px)").matches;
@@ -1373,6 +1534,7 @@ $("qbox").addEventListener("click", e => {
  if (b.dataset.contoh) speak(Q.baca[+b.dataset.contoh], .85);
  if (b.dataset.rekam) { startT(); listen(+b.dataset.rekam, Q.baca[+b.dataset.rekam]); }
  if (b.id === "kirim") copy($("hasilSkor").dataset.txt, $("kirimInfo"));
+ if (b.id === "cekGrammar") ltCheck($("tulis").value);
  if (b.id === "cekTulis") { const T = Q.tugas, t = $("tulis").value, n = words(t); const it = [[`Panjang tulisan minimal ${T.min} kata (sekarang ${n})`, n >= T.min], ...T.cek.map(([l,f]) => [l, typeof f === "function" ? f(t) : f.test(t)])]; $("hasilTulis").innerHTML = it.map(([l,ok]) => `<li class="${ok ? "ok" : "no"}">${esc(l)}</li>`).join(""); }
  if (b.id === "salinTulis") copy(`[${LV[lv].nama} – Writing]\nNama: ${$("nm").value} (${$("kl").value})\nTugas: ${Q.tugas.prompt}\n\n${$("tulis").value}`, $("salinInfo"));
 });
@@ -1388,7 +1550,7 @@ $("lbReset").addEventListener("click", () => { if (!resetArm) { resetArm = 1; $(
 $("mdLv").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdLv = b.dataset.ml; drawMedia(); });
 $("mdJn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mdJn = b.dataset.mj; drawMedia(); });
 
-drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats(); drawDaily(); drawRumus(); drawKamus(); loadBank();
+drawPick(); drawMateri(); drawSkills(); drawFilters(); drawBoard(); drawRub(); drawMedia(); loadStats(); drawDaily(); drawRumus(); drawKamus(); loadBank(); aiVis(); onlineLookup("");
 show(location.hash.slice(1), true); theme();
 if (!store.get("el-tour", 0) && page === "beranda") setTimeout(tourOpen, 900);
 fetch("https://rayenglishlearn.goatcounter.com/counter/TOTAL.json").then(r => r.json()).then(j => { if (j.count != null) { $("stVis").textContent = j.count; $("stVis").parentElement.hidden = false; } }).catch(() => {});
